@@ -61,12 +61,12 @@
   <p class="avail"><b>Availability:</b> 6-month end-of-studies internship (stage de fin d’études) from April/May 2027; mobile within France and the EU</p>
 
   <h2>Profile</h2>
-  <p>AI/ML engineer with a mechatronics background (graduated with distinction), completing an MSc in Artificial Intelligence at CentraleSupélec. I build trustworthy AI end to end, from multimodal predictive-maintenance models with calibrated uncertainty to production LLM systems with verifiable answers, as tested, reproducible code. Seeking an internship in industrial AI, LLM/RAG engineering or autonomous systems.</p>
+  <p>AI/ML engineer with a mechatronics background, completing an MSc in Artificial Intelligence at CentraleSupélec. I build trustworthy AI end to end, from multimodal predictive maintenance and production LLM systems to recommenders, exact optimisation and game-playing search, as tested, reproducible code. Seeking an internship in industrial AI, LLM/RAG engineering or autonomous systems.</p>
 
   <h2>Education</h2>
   <div class="entry">
     <div class="head"><span><b>MSc in Artificial Intelligence</b> - CentraleSupélec, Université Paris-Saclay, France</span><span class="date">2026 - 2027 (expected)</span></div>
-    <p>Machine learning, deep learning, computer vision, NLP and LLMs, reinforcement learning, MLOps, predictive maintenance, AI planning.</p>
+    <p>Machine learning, deep learning, computer vision, NLP and LLMs, reinforcement learning, decision modelling, optimisation, MLOps.</p>
   </div>
   <div class="entry">
     <div class="head"><span><b>BEng in Mechatronics Engineering</b> - Rafik Hariri University, Mechref, Lebanon</span><span class="date">2021 - 2025</span></div>
@@ -78,10 +78,10 @@
     <div class="head"><span><b>MSc Research Project - Multimodal Foundation Models for Predictive Maintenance</b></span><span class="date">Oct 2026 - Present</span></div>
     <p class="sub">Laboratoire Génie Industriel (LGI), CentraleSupélec, Gif-sur-Yvette, France - supervised by Zhiguo Zeng</p>
     <ul>
-      <li><b>Architecture:</b> frozen encoders (sensor foundation model, DINOv2, Qwen3-Embedding) with evidential experts for calibrated uncertainty; fusion chosen by nested cross-validation on public bearing and milling datasets (CWRU, XJTU-SY, Paderborn, Nonastreda, MATWI), with KAIST and PHM 2010 held out as unseen machines.</li>
-      <li><b>Reproducibility:</b> reimplemented OmniFuser (arXiv 2025) as a tested PyTorch package and audited 35 paper-to-code items; found 134 of 512 milling passes duplicated and a label shortcut that beats the published model; designed a leakage-free leave-one-tool-out protocol with baselines, paired Wilcoxon tests and bootstrap intervals.</li>
-      <li><b>RUL-Fuse (remaining useful life of milling tools, forces + photos):</b> defined a causal target and horizon; a leakage probe excluded 2 of 3 photo types before any result; showed that OmniFuser with an RUL head (30 A100 fits) over-fits ten tools and loses to a simple usage rule (error 587 s vs 468 s), the bar for every gated design decision; test set sealed until the design freeze.</li>
-      <li><b>Engineering:</b> 512 automated tests, GitHub Actions CI (Ubuntu, Windows; Python 3.11, 3.12), Ruff, Pyright; 80+ A100 training runs as resumable SLURM arrays recording every configuration, seed and data checksum.</li>
+      <li><b>Architecture:</b> frozen encoders (sensor foundation model, DINOv2, Qwen3-Embedding) with evidential experts for calibrated uncertainty; fusion chosen by nested cross-validation on five bearing and milling datasets, two machines held out unseen.</li>
+      <li><b>Reproducibility:</b> reimplemented OmniFuser (arXiv 2025) as a tested PyTorch package; found 134 of 512 milling passes duplicated and a label shortcut that beats the published model; built a leakage-free leave-one-tool-out protocol.</li>
+      <li><b>RUL-Fuse (tool remaining useful life):</b> a leakage probe excluded 2 of 3 photo types before any result; OmniFuser with an RUL head (30 A100 fits) loses to a simple usage rule (587 s vs 468 s error), now the bar for every design decision.</li>
+      <li><b>Engineering:</b> 512 automated tests, CI on Ubuntu and Windows; 80+ A100 runs as resumable SLURM arrays with full provenance.</li>
     </ul>
     <p class="code">Code: <a href="https://github.com/taanakoum/Multimodal-AI-for-Predictive-Maintenance">github.com/taanakoum/Multimodal-AI-for-Predictive-Maintenance</a> | <a href="https://github.com/taanakoum/OmniFuser">/OmniFuser</a> | <a href="https://github.com/taanakoum/RUL-Model">/RUL-Model</a></p>
   </div>
@@ -90,15 +90,32 @@
   <div class="entry">
     <div class="head"><span><b>Agentic RAG Platform</b> - multi-user document Q&amp;A with verified citations, built solo</span><span class="date">Autumn 2026</span></div>
     <ul>
-      <li>FastAPI and LangGraph agent streaming over SSE; Qdrant hybrid search (dense + BM25, reciprocal rank fusion, cross-encoder rerank) with an owner filter on every query; every citation verified server-side against the passages retrieved in that turn.</li>
-      <li>Production patterns: PostgreSQL as source of truth, transactional outbox to Celery/Redis, idempotent jobs, sandboxed Docling parsing, per-conversation locks; Argon2id, refresh-token rotation, 2FA, OpenTelemetry.</li>
+      <li>FastAPI + LangGraph agent over SSE; Qdrant hybrid search (dense + BM25, RRF, cross-encoder rerank) with per-owner filtering; every citation verified server-side; transactional outbox to Celery/Redis, sandboxed parsing, Argon2id, 2FA.</li>
       <li>1,193 automated tests on real PostgreSQL, Redis and Qdrant (93% line coverage); evaluated on real public documents (hit@1 0.64, against 0.94 on synthetic data); a real-browser test on an 80-page standard caught two bugs the unit tests missed.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="head"><span><b>MCTS type-R: game AI for Vampires vs Werewolves</b> - team of five, CentraleSupélec</span><span class="date">Oct - Nov 2026</span></div>
+    <ul>
+      <li>MCTS over joint split/merge plans in a 2 s limit, no AI libraries; found two undocumented battle rules; merged with a teammate’s rollouts into the team’s competition bot: +8.0 ± 2.1 win-rate points on unseen maps, 0 illegal moves.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="head"><span><b>Explore Mode: a serendipity-aware recommender</b> - Deep Learning course, with Dana Saad</span><span class="date">Autumn 2026</span></div>
+    <ul>
+      <li>NeuMF pretrained on MovieLens Serendipity-2018, plus a 49-parameter serendipity head on the frozen backbone; a λ re-ranker trades relevance for discovery (up to 3.7× catalogue coverage); reproduced the SerRec paper and exposed a popularity confound.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="head"><span><b>CompuOpti: multi-objective staffing optimisation</b> - Decision Modelling, team of three</span><span class="date">Autumn 2026</span></div>
+    <ul>
+      <li>Three-objective MILP (profit, duration, workload) solved exactly by ε-constraint in Gurobi: 46 Pareto-optimal schedules, 17 unreachable by weighted sums; 368 solves cut to 47; verified with HiGHS and brute force over 1.4M schedules.</li>
     </ul>
   </div>
   <div class="entry">
     <div class="head"><span><b>Autonomous Smart Walker for Visually Impaired Users</b> - final-year capstone, Rafik Hariri University</span><span class="date">2024 - 2025</span></div>
     <ul>
-      <li>Designed and built end to end (frame, power, motor control, ROS on Raspberry Pi with Arduino): lidar SLAM, AMCL localisation, path planning with obstacle avoidance and Whisper voice commands; &gt;90% indoor navigation success, 0.8-1.2 s voice to motion.</li>
+      <li>Built end to end on ROS (Raspberry Pi + Arduino): lidar SLAM, AMCL, path planning, Whisper voice control; &gt;90% indoor success.</li>
     </ul>
   </div>
 
@@ -106,7 +123,7 @@
   <div class="entry">
     <div class="head"><span><b>Reliability &amp; Controls Engineering Intern</b> - Ciment de Sibline, Sibline, Lebanon</span><span class="date">Aug 2025 - Oct 2025</span></div>
     <ul>
-      <li>Programmed and validated PLC ladder logic (TIA Portal) for the cooling sequence and gear-rim lubrication of a critical ball mill; trended SCADA signals against alarm thresholds to find early warnings of lubrication, cooling and drive faults.</li>
+      <li>PLC ladder logic (TIA Portal) for a ball mill’s cooling and lubrication; SCADA trends to flag early fault warnings.</li>
     </ul>
   </div>
   <div class="entry">
@@ -118,8 +135,9 @@
 
   <h2>Skills</h2>
   <div class="skills">
-    <p><b>Machine Learning &amp; AI:</b> Python, PyTorch, scikit-learn, NumPy, Pandas, OpenCV; multimodal fusion, time series, anomaly detection, RUL prediction, foundation models (DINOv2, MOMENT, PatchTST), uncertainty, explainable AI.</p>
-    <p><b>LLMs &amp; RAG:</b> LangGraph, LangChain, Docling, Qdrant, cross-encoder rerankers, Hugging Face, Sentence Transformers, Pydantic structured output.</p>
+    <p><b>Machine Learning &amp; AI:</b> Python, PyTorch, scikit-learn, NumPy, Pandas, OpenCV; multimodal fusion, time series, anomaly detection, RUL prediction, foundation models (DINOv2, MOMENT, PatchTST), recommender systems, uncertainty, explainable AI.</p>
+    <p><b>Optimisation &amp; Search:</b> MILP, ε-constraint and Pareto fronts, Gurobi, HiGHS; Monte Carlo Tree Search, alpha-beta.</p>
+    <p><b>LLMs &amp; RAG:</b> LangGraph, LangChain, Docling, Qdrant, cross-encoder rerankers, Hugging Face, Sentence Transformers, Pydantic.</p>
     <p><b>Backend &amp; MLOps:</b> FastAPI, PostgreSQL, SQLAlchemy, Redis, Celery, Streamlit, OpenTelemetry; SLURM, NVIDIA A100, Linux, Git, GitHub Actions, pytest, Playwright, Ruff, Pyright.</p>
     <p><b>Robotics &amp; Industrial:</b> ROS, lidar SLAM, C++, Arduino, Raspberry Pi, MATLAB; PLC (TIA Portal), SCADA, condition monitoring.</p>
     <p><b>Languages:</b> English - C2 (IELTS); Arabic - native; French - A2, working towards B2 by the start of the internship.</p>

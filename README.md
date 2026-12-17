@@ -7,9 +7,11 @@ Plain static files, no build step:
 
 - `index.html`: the page (diagrams and charts are inline SVG)
 - `styles.css`: styles, light and dark themes
-- `script.js`: theme, menu, showcase, count-up numbers and the footer year
+- `script.js`: theme, menu, hero showcase, count-up numbers, the project filter, the Explore Mode
+  λ slider (measured test-set values), the interactive Pareto-front explorer and the footer year
 - `cv/index.html`: the CV as a web page (A4 layout); the PDF is printed from it
-- `assets/`: CV (PDF), RAG platform screenshots, walker photo, favicon, social preview image
+- `assets/`: CV (PDF), RAG platform and Explore Mode screenshots, the CompuOpti schedule,
+  walker photo, favicon, social preview image
 - `.nojekyll`: tells GitHub Pages to serve the files as they are
 
 To preview locally, open `index.html` in a browser.
