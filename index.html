@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohammad Taan Al Akoum | AI & ML Engineer</title>
 <script>try{var s=localStorage.getItem("theme");if(s)document.documentElement.setAttribute("data-theme",s)}catch(e){}document.documentElement.classList.add("js")</script>
-<meta name="description" content="AI and machine learning engineer, MSc AI at CentraleSupélec: multimodal deep learning for predictive maintenance, a production-grade agentic RAG platform, remaining-useful-life prediction and robotics, shipped as tested code. Looking for a 6-month internship from April/May 2027.">
+<meta name="description" content="AI and machine learning engineer, MSc AI at CentraleSupélec: multimodal deep learning for predictive maintenance, a production-grade agentic RAG platform, a controllable recommender, exact multi-objective optimisation, a game-playing MCTS agent and robotics, shipped as tested code. Looking for a 6-month internship from April/May 2027.">
 <meta name="author" content="Mohammad Taan Al Akoum">
 <meta name="theme-color" content="#F6F8F7">
 <link rel="canonical" href="https://taanakoum.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mohammad Taan Al Akoum | AI & ML Engineer">
-<meta property="og:description" content="Multimodal deep learning, a production-grade agentic RAG platform, remaining-useful-life prediction and autonomous robots, built and tested end to end. Seeking a 6-month internship from April/May 2027.">
+<meta property="og:description" content="Multimodal deep learning, a production-grade agentic RAG platform, recommenders, optimisation, game AI and autonomous robots, built and tested end to end. Seeking a 6-month internship from April/May 2027.">
 <meta property="og:url" content="https://taanakoum.github.io/">
 <meta property="og:image" content="https://taanakoum.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -32,11 +32,12 @@
   <div class="wrap nav-in">
     <a class="brand" href="#top">Mohammad Taan Al Akoum</a>
     <nav aria-label="Sections" id="menu">
-      <a href="#bring">Focus</a>
+      <a href="#projects">Projects</a>
       <a href="#rag">LLM / RAG</a>
       <a href="#research">Research</a>
-      <a href="#omnifuser">Reproduction</a>
-      <a href="#rul">RUL</a>
+      <a href="#explore">RecSys</a>
+      <a href="#pareto">Optimisation</a>
+      <a href="#gameai">Game AI</a>
       <a href="#walker">Robotics</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
@@ -59,8 +60,8 @@
     <div class="hero-txt">
       <p class="hero-role">AI &amp; machine learning engineer, MSc AI at CentraleSupélec</p>
       <h1><span class="h1-l">Mohammad</span> <span class="h1-l">Taan Al Akoum</span></h1>
-      <p class="hero-claim">I build AI that<br><span class="rot" aria-live="polite"><span class="rot-w is-on">reads machines.</span><span class="rot-w">finds the right answer.</span><span class="rot-w">drives itself.</span><span class="rot-w">knows when it’s unsure.</span></span></p>
-      <p class="hero-lede">A mechatronics engineer turned AI researcher. I build multimodal models for predictive maintenance, production LLM systems whose answers can be checked, and robots, and I ship them as tested, reproducible code that holds up outside the notebook.</p>
+      <p class="hero-claim">I build AI that<br><span class="rot" aria-live="polite"><span class="rot-w is-on">reads machines.</span><span class="rot-w">finds the right answer.</span><span class="rot-w">drives itself.</span><span class="rot-w">knows when it’s unsure.</span><span class="rot-w">weighs every trade-off.</span><span class="rot-w">thinks moves ahead.</span></span></p>
+      <p class="hero-lede">A mechatronics engineer turned AI researcher. I build multimodal models for predictive maintenance, production LLM systems whose answers can be checked, recommenders, optimisers and game-playing search, and robots. I ship them as tested, reproducible code that holds up outside the notebook.</p>
       <div class="cta">
         <a class="btn btn-main" href="assets/Mohammad_Taan_Al_Akoum_CV.pdf" download>Download CV</a>
         <a class="btn" href="#work">See my work</a>
@@ -75,6 +76,8 @@
         <div class="hp" data-cap="Retrieval. Dense and sparse search gather candidates; a cross-encoder reranks them so the best source comes first, as in my agentic RAG system."><svg class="hero-sig" viewBox="0 0 600 330" role="img" aria-label="Illustration of hybrid retrieval: candidate passages from dense and sparse search are reranked so the best source comes first." xmlns="http://www.w3.org/2000/svg"><rect class="q-pill" x="0" y="4" width="600" height="42" rx="21"/><text class="q-txt" x="22" y="31">What does the warranty cover after two years?</text><g class="rr" style="--k:0; --y0:62px; --y1:108px"><rect class="rr-bg" x="0" y="0" width="600" height="38" rx="8"/><rect class="rr-sk" x="18" y="10" width="300" height="7" rx="3.5"/><rect class="rr-sk" x="18" y="22" width="210" height="7" rx="3.5"/><text class="rr-src" x="400" y="24">dense</text><rect class="rr-trk" x="470" y="15" width="110" height="8" rx="4"/><rect class="rr-sc" x="470" y="15" width="68" height="8" rx="4"/></g><g class="rr" style="--k:1; --y0:108px; --y1:200px"><rect class="rr-bg" x="0" y="0" width="600" height="38" rx="8"/><rect class="rr-sk" x="18" y="10" width="260" height="7" rx="3.5"/><rect class="rr-sk" x="18" y="22" width="300" height="7" rx="3.5"/><text class="rr-src" x="400" y="24">sparse</text><rect class="rr-trk" x="470" y="15" width="110" height="8" rx="4"/><rect class="rr-sc" x="470" y="15" width="53" height="8" rx="4"/></g><g class="rr rr-top" style="--k:2; --y0:154px; --y1:62px"><rect class="rr-bg" x="0" y="0" width="600" height="38" rx="8"/><rect class="rr-sk" x="18" y="10" width="330" height="7" rx="3.5"/><rect class="rr-sk" x="18" y="22" width="240" height="7" rx="3.5"/><text class="rr-src" x="400" y="24">both</text><rect class="rr-trk" x="470" y="15" width="110" height="8" rx="4"/><rect class="rr-sc" x="470" y="15" width="103" height="8" rx="4"/></g><g class="rr" style="--k:3; --y0:200px; --y1:246px"><rect class="rr-bg" x="0" y="0" width="600" height="38" rx="8"/><rect class="rr-sk" x="18" y="10" width="220" height="7" rx="3.5"/><rect class="rr-sk" x="18" y="22" width="280" height="7" rx="3.5"/><text class="rr-src" x="400" y="24">sparse</text><rect class="rr-trk" x="470" y="15" width="110" height="8" rx="4"/><rect class="rr-sc" x="470" y="15" width="34" height="8" rx="4"/></g><g class="rr" style="--k:4; --y0:246px; --y1:154px"><rect class="rr-bg" x="0" y="0" width="600" height="38" rx="8"/><rect class="rr-sk" x="18" y="10" width="280" height="7" rx="3.5"/><rect class="rr-sk" x="18" y="22" width="190" height="7" rx="3.5"/><text class="rr-src" x="400" y="24">dense</text><rect class="rr-trk" x="470" y="15" width="110" height="8" rx="4"/><rect class="rr-sc" x="470" y="15" width="63" height="8" rx="4"/></g><text class="sig-cap st1" x="0" y="314">hybrid search: dense and sparse candidates</text><text class="sig-cap st2" x="0" y="314">cross-encoder rerank: the best source rises to the top</text></svg></div>
         <div class="hp" data-cap="Robotics. Say a destination: the walker localises on its lidar map, plans a route and drives there, scanning for obstacles."><svg class="hero-sig" viewBox="0 0 600 330" role="img" aria-label="Illustration of autonomous navigation: a robot on an indoor map scans with its lidar and follows a planned route to the kitchen." xmlns="http://www.w3.org/2000/svg"><rect class="map" x="0" y="0" width="600" height="292" rx="12"/><rect class="furn" x="130" y="30" width="60" height="40" rx="4"/><rect class="furn" x="240" y="30" width="50" height="40" rx="4"/><rect class="furn" x="250" y="120" width="40" height="60" rx="4"/><rect class="furn" x="430" y="232" width="120" height="40" rx="4"/><rect class="furn" x="30" y="255" width="40" height="25" rx="4"/><path class="wall" d="M10,10 H590 V282 H10 Z M220,10 V165 M400,135 V282"/><path class="rp" d="M100,90 L100,235 L310,235 L310,75 L500,75 L500,205"/><g class="flag"><line x1="500" y1="205" x2="500" y2="170"/><path d="M500,170 L524,178 L500,186 Z"/><text class="sig-lbl" x="530" y="196">kitchen</text></g><g class="bot"><g class="sweep"><path d="M0,0 L58,-26 A64,64 0 0 1 58,26 Z"/></g><circle class="bot-b" r="12"/><circle class="bot-c" r="4"/></g><text class="sig-cap" x="0" y="316">“take me to the kitchen”: localise on the map, plan, drive</text></svg></div>
         <div class="hp" data-cap="Uncertainty. A remaining-life forecast with an interval that widens with the horizon: a model that says how sure it is."><svg class="hero-sig" viewBox="0 0 600 330" role="img" aria-label="Illustration of a remaining-life forecast: a declining health index, a forecast with a 90% interval that widens with time, and the time left until the failure threshold." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah2"/></marker></defs><line class="sp-axis" x1="20" y1="262" x2="600" y2="262"/><line class="now" x1="330" y1="40" x2="330" y2="262"/><text class="sig-lbl" x="336" y="52">now</text><text class="sig-cap" x="20" y="34">health index</text><polygon class="band" points="330,106.9 340,108.0 350,109.1 360,110.4 370,111.7 380,113.2 390,114.7 400,116.3 410,118.0 420,119.8 430,121.7 440,123.7 450,125.8 460,127.9 470,130.2 480,132.5 490,135.0 500,137.5 510,140.1 520,142.8 530,145.6 540,148.5 550,151.5 560,154.6 570,157.7 580,161.0 590,164.3 590,260.7 580,254.0 570,247.3 560,240.8 550,234.3 540,227.9 530,221.6 520,215.4 510,209.3 500,203.3 490,197.4 480,191.5 470,185.8 460,180.1 450,174.6 440,169.1 430,163.7 420,158.4 410,153.2 400,148.1 390,143.1 380,138.2 370,133.3 360,128.6 350,123.9 340,119.4 330,114.9"/><line class="thr" x1="20" y1="200" x2="600" y2="200"/><text class="sig-lbl thr-l" x="24" y="192">failure threshold</text><path class="hist draw" d="M30,70.3 L36,74.0 L42,67.1 L48,73.3 L54,69.4 L60,69.6 L66,76.7 L72,71.3 L78,70.9 L84,73.7 L90,75.2 L96,71.9 L102,74.2 L108,69.6 L114,72.0 L120,72.3 L126,69.9 L132,69.9 L138,70.1 L144,75.1 L150,76.0 L156,76.2 L162,78.1 L168,74.4 L174,79.2 L180,81.0 L186,83.5 L192,79.2 L198,81.5 L204,77.3 L210,83.1 L216,78.7 L222,82.2 L228,91.3 L234,81.9 L240,92.6 L246,92.3 L252,91.4 L258,95.1 L264,96.6 L270,99.5 L276,96.8 L282,97.0 L288,98.3 L294,98.5 L300,103.0 L306,102.1 L312,109.6 L318,101.7 L324,105.8 L330,107.9" pathLength="1"/><path class="fc draw" d="M330,110.9 L340,113.7 L350,116.5 L360,119.5 L370,122.5 L380,125.7 L390,128.9 L400,132.2 L410,135.6 L420,139.1 L430,142.7 L440,146.4 L450,150.2 L460,154.0 L470,158.0 L480,162.0 L490,166.2 L500,170.4 L510,174.7 L520,179.1 L530,183.6 L540,188.2 L550,192.9 L560,197.7 L570,202.5 L580,207.5 L590,212.5" pathLength="1"/><text class="sig-lbl band-l" x="470" y="140">90% interval</text><g class="rul"><path class="ar2" d="M334,284 H514" marker-end="url(#ah2)" marker-start="url(#ah2)"/><text class="sig-lbl" x="424" y="306" text-anchor="middle">remaining useful life</text></g><text class="sig-cap" x="0" y="326">a forecast that says how sure it is</text></svg></div>
+        <div class="hp" data-cap="Trade-offs. Every staffing schedule that no other beats on profit, speed and workload at once, computed exactly. A manager picks with the price of each choice in view."><svg class="hero-sig" viewBox="0 0 600 330" role="img" aria-label="Illustration of an exact Pareto front: 46 staffing schedules plotted by profit and longest project, the best-profit staircase, and the recommended trade-off of 389 profit with no project over 5 days and nobody on more than 5 projects." xmlns="http://www.w3.org/2000/svg"><line class="pf-grid" x1="40" y1="217.4" x2="590" y2="217.4"/><text class="pf-tick" x="34" y="221.4" text-anchor="end">100</text><line class="pf-grid" x1="40" y1="158.9" x2="590" y2="158.9"/><text class="pf-tick" x="34" y="162.9" text-anchor="end">200</text><line class="pf-grid" x1="40" y1="100.3" x2="590" y2="100.3"/><text class="pf-tick" x="34" y="104.3" text-anchor="end">300</text><line class="pf-grid" x1="40" y1="41.7" x2="590" y2="41.7"/><text class="pf-tick" x="34" y="45.7" text-anchor="end">400</text><line class="sp-axis" x1="40" y1="276" x2="590" y2="276"/><text class="pf-tick" x="40.0" y="294" text-anchor="middle">2</text><text class="pf-tick" x="150.0" y="294" text-anchor="middle">4</text><text class="pf-tick" x="260.0" y="294" text-anchor="middle">6</text><text class="pf-tick" x="370.0" y="294" text-anchor="middle">8</text><text class="pf-tick" x="480.0" y="294" text-anchor="middle">10</text><text class="pf-tick" x="590.0" y="294" text-anchor="middle">12</text><text class="sig-cap" x="40" y="18">profit</text><text class="pf-tick" x="590" y="310" text-anchor="end">longest project (days)</text><path class="pf-stair draw" d="M40.0,258.4 H95.0 V120.8 H150.0 V53.4 H205.0 V38.2 H260.0 V35.3 H315.0 V35.3 H370.0 V34.1 H425.0 V34.1 H480.0 V34.1 H535.0 V34.1 H590.0 V34.1" pathLength="1"/><circle class="pf-dot" style="--k:0" cx="40.0" cy="258.4" r="3.8"/><circle class="pf-dot" style="--k:1" cx="95.0" cy="120.8" r="6.5"/><circle class="pf-dot" style="--k:2" cx="95.0" cy="129.6" r="6.0"/><circle class="pf-dot" style="--k:3" cx="95.0" cy="144.2" r="5.4"/><circle class="pf-dot" style="--k:4" cx="95.0" cy="161.8" r="4.9"/><circle class="pf-dot" style="--k:5" cx="95.0" cy="185.2" r="4.3"/><circle class="pf-dot" style="--k:6" cx="95.0" cy="229.1" r="3.8"/><circle class="pf-dot" style="--k:7" cx="150.0" cy="53.4" r="7.1"/><circle class="pf-dot" style="--k:8" cx="150.0" cy="56.9" r="6.5"/><circle class="pf-dot" style="--k:9" cx="150.0" cy="67.5" r="6.0"/><circle class="pf-dot" style="--k:10" cx="150.0" cy="82.1" r="5.4"/><circle class="pf-dot" style="--k:11" cx="150.0" cy="112.6" r="4.9"/><circle class="pf-dot" style="--k:12" cx="150.0" cy="153.0" r="4.3"/><circle class="pf-dot" style="--k:13" cx="150.0" cy="223.3" r="3.8"/><circle class="pf-dot" style="--k:14" cx="205.0" cy="38.2" r="7.1"/><circle class="pf-dot" style="--k:15" cx="205.0" cy="40.0" r="6.5"/><circle class="pf-dot pf-rec" style="--k:16" cx="205.0" cy="48.2" r="6.0"/><circle class="pf-dot" style="--k:17" cx="205.0" cy="62.2" r="5.4"/><circle class="pf-dot" style="--k:18" cx="205.0" cy="87.4" r="4.9"/><circle class="pf-dot" style="--k:19" cx="205.0" cy="140.1" r="4.3"/><circle class="pf-dot" style="--k:20" cx="205.0" cy="205.7" r="3.8"/><circle class="pf-dot" style="--k:21" cx="260.0" cy="35.3" r="7.1"/><circle class="pf-dot" style="--k:22" cx="260.0" cy="37.0" r="6.5"/><circle class="pf-dot" style="--k:23" cx="260.0" cy="40.0" r="6.0"/><circle class="pf-dot" style="--k:24" cx="260.0" cy="50.5" r="5.4"/><circle class="pf-dot" style="--k:25" cx="260.0" cy="75.1" r="4.9"/><circle class="pf-dot" style="--k:26" cx="260.0" cy="132.5" r="4.3"/><circle class="pf-dot" style="--k:27" cx="260.0" cy="199.9" r="3.8"/><circle class="pf-dot" style="--k:28" cx="315.0" cy="35.3" r="6.5"/><circle class="pf-dot" style="--k:29" cx="315.0" cy="49.9" r="5.4"/><circle class="pf-dot" style="--k:30" cx="315.0" cy="73.3" r="4.9"/><circle class="pf-dot" style="--k:31" cx="370.0" cy="34.1" r="6.5"/><circle class="pf-dot" style="--k:32" cx="370.0" cy="35.9" r="6.0"/><circle class="pf-dot" style="--k:33" cx="370.0" cy="41.1" r="5.4"/><circle class="pf-dot" style="--k:34" cx="370.0" cy="59.3" r="4.9"/><circle class="pf-dot" style="--k:35" cx="370.0" cy="97.4" r="4.3"/><circle class="pf-dot" style="--k:36" cx="370.0" cy="170.6" r="3.8"/><circle class="pf-dot" style="--k:37" cx="425.0" cy="39.4" r="5.4"/><circle class="pf-dot" style="--k:38" cx="425.0" cy="54.0" r="4.9"/><circle class="pf-dot" style="--k:39" cx="425.0" cy="85.6" r="4.3"/><circle class="pf-dot" style="--k:40" cx="480.0" cy="34.1" r="6.0"/><circle class="pf-dot" style="--k:41" cx="590.0" cy="38.8" r="5.4"/><circle class="pf-dot" style="--k:42" cx="590.0" cy="52.3" r="4.9"/><circle class="pf-dot" style="--k:43" cx="590.0" cy="85.1" r="4.3"/><circle class="pf-dot" style="--k:44" cx="590.0" cy="162.4" r="3.8"/><g class="pf-call"><circle class="pf-ring" cx="205.0" cy="48.2" r="13"/><path class="ar2" d="M219.0,58.2 L275.0,112.2"/><text class="sig-lbl" x="279.0" y="118.2">389: no project over 5 days,</text><text class="sig-lbl" x="279.0" y="137.2">nobody on more than 5 projects</text></g><text class="sig-cap" x="0" y="326">exact front: 46 trade-offs, every solve proven optimal</text></svg></div>
+        <div class="hp" data-cap="Search. Monte Carlo Tree Search imagines thousands of quick games with real dice, against an opponent that answers back, and plays the plan that held up best."><svg class="hero-sig" viewBox="0 0 600 330" role="img" aria-label="Illustration of Monte Carlo Tree Search: from the current position the search selects a plan, expands a new node, rolls out a quick game with real dice and backs the result up; after thousands of iterations the most visited plan is played." xmlns="http://www.w3.org/2000/svg"><line class="mt-e" x1="300" y1="34" x2="90" y2="118" style="stroke-width:5.0"/><line class="mt-e" x1="300" y1="34" x2="230" y2="118" style="stroke-width:4.6"/><line class="mt-e" x1="300" y1="34" x2="370" y2="118" style="stroke-width:4.3"/><line class="mt-e" x1="300" y1="34" x2="510" y2="118" style="stroke-width:1.9"/><line class="mt-e" x1="90" y1="118" x2="50" y2="196"/><line class="mt-e" x1="90" y1="118" x2="130" y2="196"/><line class="mt-e" x1="230" y1="118" x2="200" y2="196"/><line class="mt-e" x1="230" y1="118" x2="262" y2="196"/><line class="mt-e" x1="370" y1="118" x2="352" y2="196"/><line class="mt-e" x1="370" y1="118" x2="396" y2="196"/><line class="mt-e mt-new-e" x1="130" y1="196" x2="152" y2="252"/><circle class="mt-n mt-root" cx="300" cy="34" r="15"/><text class="mt-l" x="324" y="39">now: ply 15, our 6 + 2 vs their 9</text><g class="mt-k" style="--k:0"><circle class="mt-n mt-best" cx="90" cy="118" r="16.0"/><text class="mt-l" x="90" y="151.0" text-anchor="middle">regroup · 940</text></g><g class="mt-k" style="--k:1"><circle class="mt-n" cx="230" cy="118" r="15.4"/><text class="mt-l" x="230" y="150.4" text-anchor="middle">merge · 843</text></g><g class="mt-k" style="--k:2"><circle class="mt-n" cx="370" cy="118" r="15.0"/><text class="mt-l" x="370" y="150.0" text-anchor="middle">base · 783</text></g><g class="mt-k" style="--k:3"><circle class="mt-n" cx="510" cy="118" r="10.2"/><text class="mt-l" x="510" y="145.2" text-anchor="middle">race · 211</text></g><circle class="mt-n mt-g" style="--k:4" cx="50" cy="196" r="6"/><circle class="mt-n mt-g" style="--k:5" cx="130" cy="196" r="6"/><circle class="mt-n mt-g" style="--k:6" cx="200" cy="196" r="6"/><circle class="mt-n mt-g" style="--k:7" cx="262" cy="196" r="6"/><circle class="mt-n mt-g" style="--k:8" cx="352" cy="196" r="6"/><circle class="mt-n mt-g" style="--k:9" cx="396" cy="196" r="6"/><path class="mt-sel draw" d="M300,34 L90,118 L130,196 L152,252" pathLength="1"/><circle class="mt-new" cx="152" cy="252" r="7"/><path class="mt-roll draw" d="M152,259 C140,268 168,274 152,282 C136,290 166,296 150,306" pathLength="1"/><path class="mt-back draw" d="M146,246 L126,202 L88,126 L292,40" pathLength="1"/><text class="mt-step" style="--k:0" x="410" y="214">1 select (UCT)</text><text class="mt-step" style="--k:1" x="410" y="238">2 expand a plan</text><text class="mt-step" style="--k:2" x="410" y="262">3 roll out, real dice</text><text class="mt-step" style="--k:3" x="410" y="286">4 back up</text><text class="sig-cap" x="0" y="326">2,985 simulated futures in 1.5 s; the most visited plan is played</text></svg></div>
       </div>
       <div class="sc-bar">
         <div class="sc-tabs" role="group" aria-label="Showcase">
@@ -82,6 +85,8 @@
           <button type="button" class="sc-t" aria-pressed="false"><i></i>Retrieval</button>
           <button type="button" class="sc-t" aria-pressed="false"><i></i>Robotics</button>
           <button type="button" class="sc-t" aria-pressed="false"><i></i>Uncertainty</button>
+          <button type="button" class="sc-t" aria-pressed="false"><i></i>Trade-offs</button>
+          <button type="button" class="sc-t" aria-pressed="false"><i></i>Search</button>
         </div>
         <button type="button" class="sc-pause" aria-label="Pause the showcase" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M8 5v14M16 5v14"/><path class="pl" d="M7 5l12 7-12 7z"/></svg></button>
       </div>
@@ -101,6 +106,9 @@
       <div><dt>Paper claims audited against code</dt><dd><span data-count="35">35</span><small>items, OmniFuser (arXiv 2025)</small></dd></div>
       <div><dt>Real-document questions, browser test</dt><dd><span data-count="6" data-suf=" / 6">6 / 6</span><small>correct, with server-verified page citations</small></dd></div>
       <div><dt>Autonomous robot, built end to end</dt><dd><span data-count="500" data-suf=" USD">500 USD</span><small>&gt;90% indoor navigation success</small></dd></div>
+      <div><dt>Ratings modelled, recommender project</dt><dd><span data-count="8.2" data-dec="1" data-suf="M">8.2M</span><small>82,454 users, full MovieLens Serendipity-2018</small></dd></div>
+      <div><dt>Exact Pareto front, staffing MILP</dt><dd><span data-count="46">46</span><small>trade-offs, every solve proven optimal</small></dd></div>
+      <div><dt>Games played validating the game AI</dt><dd><span data-count="2444">2,444</span><small>zero illegal moves; beat every teammate’s bot</small></dd></div>
     </dl>
   </div>
 </section>
@@ -108,7 +116,7 @@
 <section class="sec sec-alt" id="bring" aria-labelledby="bring-h">
   <div class="wrap">
     <h2 id="bring-h">What I bring to a team</h2>
-    <p class="lead narrow">Four areas I have shipped working systems in. Each card links to the proof.</p>
+    <p class="lead narrow">Six areas I have shipped working systems in. Each card links to the proof.</p>
     <div class="cap-grid" id="work">
       <a class="cap" href="#research">
         <svg class="cap-i" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30 L12 30 L16 14 L22 38 L28 10 L32 30 L44 30"/></svg>
@@ -121,6 +129,18 @@
         <h3>Production LLM systems</h3>
         <p>A multi-user RAG platform: LangGraph agent, hybrid search with reranking, citations checked by the server, measured on real documents.</p>
         <span class="cap-proof">Agentic RAG platform</span>
+      </a>
+      <a class="cap" href="#explore">
+        <svg class="cap-i" viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="14" r="4"/><circle cx="12" cy="34" r="4"/><circle cx="36" cy="10" r="4"/><circle cx="36" cy="24" r="4"/><circle cx="36" cy="38" r="4"/><path d="M16 14 L32 10 M16 14 L32 24 M16 34 L32 24 M16 34 L32 38"/></svg>
+        <h3>Recommenders and deep learning</h3>
+        <p>Neural collaborative filtering with transfer learning, a re-ranker users can steer, and a published result re-checked over 200 splits.</p>
+        <span class="cap-proof">Explore Mode recommender</span>
+      </a>
+      <a class="cap" href="#pareto">
+        <svg class="cap-i" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40 H42 M6 40 V6"/><path d="M12 12 H20 V20 H28 V28 H38 V34"/></svg>
+        <h3>Optimisation and decision making</h3>
+        <p>Multi-objective MILP with exact, verified Pareto fronts, and tree search that plays to win within a two-second clock.</p>
+        <span class="cap-proof">CompuOpti staffing, MCTS type-R</span>
       </a>
       <a class="cap" href="#walker">
         <svg class="cap-i" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="6"/><path d="M24 6 A18 18 0 0 1 42 24"/><path d="M24 12 A12 12 0 0 1 36 24"/></svg>
@@ -138,23 +158,96 @@
   </div>
 </section>
 
-<section class="sec" id="how" aria-labelledby="how-h">
+<section class="sec" id="projects" aria-labelledby="projects-h">
+  <div class="wrap">
+    <h2 id="projects-h">Selected work</h2>
+    <p class="lead narrow">Eight projects, from research to team builds. Filter by area, then open any of them for the full case study: what was built, how it was measured, and what went wrong.</p>
+    <div class="pf-filter" role="group" aria-label="Filter projects by area">
+      <button type="button" class="chip-btn is-on" aria-pressed="true" data-f="all">All <span>8</span></button>
+      <button type="button" class="chip-btn" aria-pressed="false" data-f="dl">Deep learning <span>4</span></button>
+      <button type="button" class="chip-btn" aria-pressed="false" data-f="llm">LLMs <span>1</span></button>
+      <button type="button" class="chip-btn" aria-pressed="false" data-f="opt">Optimisation and search <span>2</span></button>
+      <button type="button" class="chip-btn" aria-pressed="false" data-f="ind">Industrial AI <span>3</span></button>
+      <button type="button" class="chip-btn" aria-pressed="false" data-f="rob">Robotics <span>1</span></button>
+    </div>
+    <div class="pj-grid" id="pj-grid">
+      <a class="pj" href="#research" data-tags="dl ind">
+        <span class="pj-meta">Research, LGI lab · Oct 2026 to now</span>
+        <h3>Multimodal foundation models for predictive maintenance</h3>
+        <p>One model that reads vibration, photos and text, adapts from a few labels and says how sure it is.</p>
+        <span class="pj-num"><b>512</b> tests, 88% coverage, 80+ A100 runs</span>
+        <span class="pj-tags"><i>PyTorch</i><i>DINOv2</i><i>SLURM</i></span>
+      </a>
+      <a class="pj" href="#rag" data-tags="llm">
+        <span class="pj-meta">Solo build · autumn 2026</span>
+        <h3>Agentic RAG platform with verified citations</h3>
+        <p>Multi-user document Q&amp;A whose server checks every citation against what it actually retrieved.</p>
+        <span class="pj-num"><b>1,193</b> tests, 93% coverage</span>
+        <span class="pj-tags"><i>LangGraph</i><i>FastAPI</i><i>Qdrant</i></span>
+      </a>
+      <a class="pj pj-new" href="#explore" data-tags="dl">
+        <span class="pj-meta">Deep learning, pair project · autumn 2026</span>
+        <h3>Explore Mode: a controllable serendipity recommender</h3>
+        <p>NeuMF with transfer learning and a relevance-to-surprise slider, plus a published result re-checked over 200 splits.</p>
+        <span class="pj-num"><b>3.7×</b> catalogue coverage, 8.2M ratings</span>
+        <span class="pj-tags"><i>PyTorch</i><i>RecSys</i><i>Streamlit</i></span>
+      </a>
+      <a class="pj pj-new" href="#pareto" data-tags="opt">
+        <span class="pj-meta">Decision modelling, team of 3 · Nov 2026</span>
+        <h3>CompuOpti: exact multi-objective staffing</h3>
+        <p>A three-objective MILP solved to a complete, verified Pareto front of profit, speed and workload.</p>
+        <span class="pj-num"><b>46</b> exact trade-offs, all proven optimal</span>
+        <span class="pj-tags"><i>MILP</i><i>Gurobi</i><i>ε-constraint</i></span>
+      </a>
+      <a class="pj pj-new" href="#gameai" data-tags="opt">
+        <span class="pj-meta">Foundations of AI, team of 5 · Oct to Nov 2026</span>
+        <h3>MCTS type-R: a game AI under a 2-second clock</h3>
+        <p>Five bots built in parallel, measured against each other and merged into the team’s competition model.</p>
+        <span class="pj-num"><b>80%</b> vs alpha-beta, 0 illegal moves</span>
+        <span class="pj-tags"><i>MCTS</i><i>Python</i><i>Benchmarking</i></span>
+      </a>
+      <a class="pj" href="#omnifuser" data-tags="dl ind">
+        <span class="pj-meta">Reproducibility study · Oct to Nov 2026</span>
+        <h3>Reproducing OmniFuser, and auditing the paper</h3>
+        <p>A published tool-wear model rebuilt as a tested package, exposing duplicates and a label shortcut.</p>
+        <span class="pj-num"><b>35</b> paper claims checked, 51 A100 runs</span>
+        <span class="pj-tags"><i>PyTorch</i><i>GAT</i><i>Statistics</i></span>
+      </a>
+      <a class="pj" href="#rul" data-tags="dl ind">
+        <span class="pj-meta">MSc research · Nov 2026 to now</span>
+        <h3>RUL-Fuse: remaining life of a milling tool</h3>
+        <p>Forces and photos to a time-to-failure forecast with an interval, judged against strong baselines.</p>
+        <span class="pj-num"><b>760</b> planned fits, down from 1,690</span>
+        <span class="pj-tags"><i>Fusion</i><i>Leakage probes</i><i>A100</i></span>
+      </a>
+      <a class="pj" href="#walker" data-tags="rob">
+        <span class="pj-meta">Capstone · 2024 to 2025</span>
+        <h3>Autonomous walker you steer with your voice</h3>
+        <p>A robot built from the frame up: lidar SLAM, route planning and speech on a Raspberry Pi.</p>
+        <span class="pj-num"><b>&gt;90%</b> indoor navigation success</span>
+        <span class="pj-tags"><i>ROS</i><i>SLAM</i><i>Whisper</i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="how" aria-labelledby="how-h">
   <div class="wrap">
     <h2 id="how-h">How I work</h2>
     <p class="lead narrow">The skills that carry over to any team, whatever the stack. Each one comes with where I have used it.</p>
     <div class="soft">
       <div class="sk"><h3>Framing the problem</h3><p>I turn a vague goal into measurable objectives and a definition of done before writing code.</p><span>Three research goals; walker objectives set from user needs</span></div>
-      <div class="sk"><h3>Rigour and critical thinking</h3><p>I compare against simple baselines, test for leakage and question results that look too good, including published ones.</p><span>35-item paper audit; leakage probe ruled out 2 photo types</span></div>
+      <div class="sk"><h3>Rigour and critical thinking</h3><p>I compare against simple baselines, test for leakage and question results that look too good, including published ones.</p><span>35-item paper audit; a published score re-checked over 200 splits</span></div>
       <div class="sk"><h3>Planning and risk</h3><p>I break work into stages with decision gates and a fallback, so one failed idea cannot sink a project.</p><span>Decision gates; test set sealed until the design freeze</span></div>
-      <div class="sk"><h3>Clear communication</h3><p>I write documentation people can follow and explain technical results to both specialists and non-specialists.</p><span>Project logs, runbooks and reports; jury presentations</span></div>
-      <div class="sk"><h3>Working across disciplines</h3><p>I speak the language of operators, technicians and ML engineers, and translate between them.</p><span>Cement plant control room; BMW and Renault workshop</span></div>
+      <div class="sk"><h3>Clear communication</h3><p>I write documentation people can follow and explain technical results to both specialists and non-specialists.</p><span>Runbooks, a 20-page team report; jury defences</span></div>
+      <div class="sk"><h3>Working across disciplines and teams</h3><p>I speak the language of operators, technicians and ML engineers, and I merge my work with teammates’ on evidence, not ego.</p><span>Cement plant control room; five bots merged into one</span></div>
       <div class="sk"><h3>Ownership and fast learning</h3><p>I take a system from idea to working result and pick up new tools quickly when the job needs them.</p><span>Walker built from frame to software; new stacks per project</span></div>
     </div>
     <p class="note">Languages: English C2 (IELTS), Arabic native, French A2 and working towards B2.</p>
   </div>
 </section>
 
-<section class="sec sec-alt" id="rag" aria-labelledby="rag-h">
+<section class="sec" id="rag" aria-labelledby="rag-h">
   <div class="wrap">
     <p class="kicker">Production LLM project, built solo, autumn 2026</p>
     <h2 id="rag-h">An agentic RAG platform whose answers you can check</h2>
@@ -239,7 +332,7 @@
   </div>
 </section>
 
-<section class="sec" id="research" aria-labelledby="research-h">
+<section class="sec sec-alt" id="research" aria-labelledby="research-h">
   <div class="wrap">
     <p class="kicker">Flagship research, LGI laboratory, CentraleSupélec, Oct 2026 to present, supervised by Zhiguo Zeng</p>
     <h2 id="research-h">Multimodal foundation models for predictive maintenance</h2>
@@ -329,7 +422,7 @@
   </div>
 </section>
 
-<section class="sec sec-alt" id="omnifuser" aria-labelledby="omni-h">
+<section class="sec" id="omnifuser" aria-labelledby="omni-h">
   <div class="wrap">
     <p class="kicker">Reproducibility study, Oct to Nov 2026</p>
     <h2 id="omni-h">Reproducing OmniFuser, and auditing what the paper leaves out</h2>
@@ -371,7 +464,7 @@
   </div>
 </section>
 
-<section class="sec" id="rul" aria-labelledby="rul-h">
+<section class="sec sec-alt" id="rul" aria-labelledby="rul-h">
   <div class="wrap">
     <p class="kicker">MSc research, LGI laboratory, CentraleSupélec, Nov 2026 to present; design freeze 1 December, results mid-December</p>
     <h2 id="rul-h">RUL-Fuse: how long does this milling tool have left?</h2>
@@ -425,6 +518,251 @@
       </div>
     </div>
     <p class="repo"><a href="https://github.com/taanakoum/RUL-Model" target="_blank" rel="noopener">github.com/taanakoum/RUL-Model</a></p>
+  </div>
+</section>
+
+<section class="sec" id="explore" aria-labelledby="explore-h">
+  <div class="wrap">
+    <p class="kicker">Deep Learning course project, CentraleSupélec, with Dana Saad, autumn 2026</p>
+    <h2 id="explore-h">Explore Mode: a recommender with a “surprise me” slider</h2>
+    <div class="cols">
+      <p class="lead">Recommenders trained for relevance keep people inside the tastes they already have. Explore Mode adds a slider that trades relevance for serendipity, on top of a pretrained neural collaborative filtering model. We tested it on MovieLens Serendipity-2018 (about 10M ratings), the only public dataset in which users actually rated how surprising their recommendations were.</p>
+      <ul class="why">
+        <li><b>One formula, two sliders.</b> Relevance R, a serendipity score S and unexpectedness D are mixed per user; λ = 1 gives back the conventional list exactly.</li>
+        <li><b>Transfer learning.</b> S is a 49-parameter head on the frozen NeuMF representation, trained on 1,885 survey judgements, so relevance never moves.</li>
+        <li><b>No leakage.</b> A global temporal split, settings picked on validation only, the test set used once, and every claim given a bootstrap confidence interval.</li>
+      </ul>
+    </div>
+
+    <h3>From ratings to a list you can steer</h3>
+    <div class="dg-scroll"><svg class="diagram" viewBox="0 0 1060 270" role="img" aria-label="Explore Mode pipeline: training interactions pretrain GMF and MLP models, which initialise the NeuMF-pre backbone; once trained it is frozen. Its scores give relevance R, a 49-parameter serendipity head S and unexpectedness D from the user history; a re-ranker mixes them with the user's sliders lambda and eta into the top 10 list." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><g class="nd" style="--i:0.1"><rect class="bx " x="10" y="95" width="140" height="80" rx="8"/><text class="tt" x="80.0" y="124.0" text-anchor="middle">Interactions</text><text class="ts" x="80.0" y="141.0" text-anchor="middle">8.2M ratings,</text><text class="ts" x="80.0" y="156.0" text-anchor="middle">before 30 Dec 2016</text></g><g class="nd" style="--i:1.0"><rect class="bx bx-t" x="180" y="95" width="150" height="80" rx="8"/><text class="tt" x="255.0" y="124.0" text-anchor="middle">GMF + MLP</text><text class="ts" x="255.0" y="141.0" text-anchor="middle">pretrained</text><text class="ts" x="255.0" y="156.0" text-anchor="middle">separately</text></g><g class="nd" style="--i:1.9"><rect class="bx bx-f" x="360" y="95" width="160" height="80" rx="8"/><text class="tt" x="440.0" y="124.0" text-anchor="middle">NeuMF-pre</text><text class="ts" x="440.0" y="141.0" text-anchor="middle">backbone, frozen</text><text class="ts" x="440.0" y="156.0" text-anchor="middle">after training</text></g><g class="nd" style="--i:2.8"><rect class="bx bx-t" x="560" y="14" width="180" height="66" rx="8"/><text class="tt" x="650.0" y="43.5" text-anchor="middle">R: relevance</text><text class="ts" x="650.0" y="60.5" text-anchor="middle">NeuMF score</text></g><g class="nd" style="--i:2.9"><rect class="bx bx-t" x="560" y="102" width="180" height="66" rx="8"/><text class="tt" x="650.0" y="131.5" text-anchor="middle">S: serendipity head</text><text class="ts" x="650.0" y="148.5" text-anchor="middle">49 parameters, frozen z</text></g><g class="nd" style="--i:3.0"><rect class="bx bx-t" x="560" y="190" width="180" height="66" rx="8"/><text class="tt" x="650.0" y="219.5" text-anchor="middle">D: unexpectedness</text><text class="ts" x="650.0" y="236.5" text-anchor="middle">distance from history</text></g><g class="nd" style="--i:3.9"><rect class="bx bx-t" x="780" y="70" width="170" height="130" rx="8"/><text class="tt" x="865.0" y="116.5" text-anchor="middle">Re-rank</text><text class="ts" x="865.0" y="133.5" text-anchor="middle">F = λR + (1 − λ)X</text><text class="ts" x="865.0" y="148.5" text-anchor="middle">X = ηS + (1 − η)D</text><text class="ts" x="865.0" y="163.5" text-anchor="middle">normalised per user</text></g><g class="nd" style="--i:4.8"><rect class="bx bx-o" x="980" y="95" width="70" height="80" rx="8"/><text class="tt" x="1015.0" y="131.5" text-anchor="middle">Top 10</text><text class="ts" x="1015.0" y="148.5" text-anchor="middle">list</text></g><g class="nd" style="--i:3.9"><text class="lb" x="865" y="60" text-anchor="middle">your sliders λ, η</text></g><g class="ed" style="--i:0.9"><path class="ar" pathLength="1" d="M150,135 L178,135" marker-end="url(#ahe)"/></g><g class="ed" style="--i:1.8"><path class="ar" pathLength="1" d="M330,135 L358,135" marker-end="url(#ahe)"/></g><g class="ed" style="--i:2.7"><path class="ar" pathLength="1" d="M520,135 L540,135 L540,47 L558,47" marker-end="url(#ahe)"/></g><g class="ed" style="--i:2.7"><path class="ar" pathLength="1" d="M520,135 L558,135" marker-end="url(#ahe)"/></g><g class="ed" style="--i:2.7"><path class="ar" pathLength="1" d="M540,135 L540,223 L558,223" marker-end="url(#ahe)"/></g><g class="ed" style="--i:3.8"><path class="ar" pathLength="1" d="M740,47 L760,47 L760,108 L778,108" marker-end="url(#ahe)"/></g><g class="ed" style="--i:3.8"><path class="ar" pathLength="1" d="M740,135 L778,135" marker-end="url(#ahe)"/></g><g class="ed" style="--i:3.8"><path class="ar" pathLength="1" d="M740,223 L760,223 L760,162 L778,162" marker-end="url(#ahe)"/></g><g class="ed" style="--i:4.7"><path class="ar" pathLength="1" d="M950,135 L978,135" marker-end="url(#ahe)"/></g><g class="nd" style="--i:5.4"><text class="lb" x="440" y="262" text-anchor="middle">λ = 1 returns the conventional list exactly (tested)</text></g></svg></div>
+    <p class="legend"><span class="lg lg-f"></span>frozen after training <span class="lg lg-t"></span>trained or computed <span class="lg lg-o"></span>what the user sees</p>
+
+    <h3>Move the slider: what exploration costs, and what it buys</h3>
+    <div class="xp" data-explore>
+      <div class="xp-ctl">
+        <div class="xp-row">
+          <label for="xp-l">λ, weight on relevance</label>
+          <output class="xp-lv" for="xp-l" id="xp-lv">0.9</output>
+        </div>
+        <input type="range" id="xp-l" min="0" max="6" step="1" value="1" aria-valuetext="λ = 0.9">
+        <div class="xp-ticks" aria-hidden="true"><span>1.0</span><span>0.9</span><span>0.8</span><span>0.7</span><span>0.6</span><span>0.5</span><span>0</span></div>
+        <div class="xp-terms" role="group" aria-label="Exploration term">
+          <button type="button" class="chip-btn is-on" aria-pressed="true" data-term="dn">Serendipity + NeuMF distance</button>
+          <button type="button" class="chip-btn" aria-pressed="false" data-term="dc">Serendipity + co-occurrence</button>
+          <button type="button" class="chip-btn" aria-pressed="false" data-term="u">Unpopularity only</button>
+        </div>
+      </div>
+      <dl class="xp-m">
+        <div><dt>Relevance, NDCG@10</dt><dd><b data-m="ndcg">0.103</b><small data-m="ndcg-r">92% of the conventional list</small></dd><span class="xp-bar"><i data-b="ndcg" style="width:92%"></i></span></div>
+        <div><dt>Catalogue covered</dt><dd><b data-m="cov">10.8%</b><small data-m="cov-r">1.1× the conventional list</small></dd><span class="xp-bar"><i data-b="cov" style="width:29%"></i></span></div>
+        <div><dt>Long-tail share</dt><dd><b data-m="tail">0.0%</b><small>of recommendations from the 10% least popular films</small></dd><span class="xp-bar"><i data-b="tail" style="width:0%"></i></span></div>
+        <div><dt>Judged serendipity, N@3 − random</dt><dd><b data-m="ser">+0.006</b><small data-m="ser-r">conventional: −0.020</small></dd><span class="xp-bar xp-bar-z"><i data-b="ser" style="left:50%;width:3%"></i></span></div>
+      </dl>
+      <p class="xp-note" data-m="note">Mild exploration: the list changes a little and relevance barely moves.</p>
+    </div>
+    <p class="note">Every number is measured on the test set (full catalogue, 2,000 test users; serendipity on the 158 surveyed users with a positive), for each λ that was evaluated. Nothing is interpolated or simulated.</p>
+
+    <div class="shots">
+      <figure class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div><a href="assets/explore-default.png" target="_blank" rel="noopener" aria-label="Open the screenshot full size"><img src="assets/explore-default.png" alt="Screenshot of the Streamlit demo at λ = 0.9 for a Drama and Thriller fan: 7 of 10 films kept from the conventional list, 3 new ones highlighted in green, with overlap, popularity and genre metrics above the two lists." width="1500" height="1000" loading="lazy"></a><figcaption>The Streamlit demo at λ = 0.9: 7 of 10 films kept, 3 new ones in green. Moving a slider only re-weights cached scores, so it answers instantly without a GPU.</figcaption></figure>
+      <figure class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div><a href="assets/explore-longtail.png" target="_blank" rel="noopener" aria-label="Open the screenshot full size"><img src="assets/explore-longtail.png" alt="Screenshot of the demo at λ = 0.6 with an unpopularity boost of 0.5: no overlap with the conventional list and median popularity down from 801 likes to 8." width="1500" height="1000" loading="lazy"></a><figcaption>λ = 0.6 with an unpopularity boost: the list moves to the long tail, median popularity 801 likes → 8.</figcaption></figure>
+    </div>
+
+    <dl class="results">
+      <div><dt>Users, full dataset</dt><dd><span data-count="82454">82,454</span></dd></div>
+      <div><dt>Training interactions</dt><dd>7.9M</dd></div>
+      <div><dt>Catalogue coverage, best case</dt><dd>3.7×</dd></div>
+      <div><dt>User splits, paper reproduction</dt><dd><span data-count="200">200</span></dd></div>
+    </dl>
+
+    <div class="two">
+      <div>
+        <h3>Checking a published headline</h3>
+        <div class="bars bars-wide" role="img" aria-label="NDCG at 3 under the SerRec paper's protocol: the paper's SerRec 0.627; our SerRec, mean of 200 splits, 0.475; our best of 200 splits 0.612; ranking unpopular films first, mean 0.453; random 0.255.">
+          <p class="bars-h">NDCG@3 under the SerRec paper’s own protocol</p>
+          <div class="bar-r"><span>Paper’s SerRec</span><div class="trk"><i class="bad" style="width:89.6%"></i></div><em>.627</em></div>
+          <div class="bar-r"><span>Best of 200 splits</span><div class="trk"><i class="b2" style="width:87.4%"></i></div><em>.612</em></div>
+          <div class="bar-r"><span>Ours, mean</span><div class="trk"><i style="width:67.9%"></i></div><em>.475</em></div>
+          <div class="bar-r"><span>Unpopular first</span><div class="trk"><i class="b2" style="width:64.7%"></i></div><em>.453</em></div>
+          <div class="bar-r"><span>Random</span><div class="trk"><i class="b2" style="width:36.4%"></i></div><em>.255</em></div>
+        </div>
+        <p class="note">Our serendipity head follows SerRec (CIKM 2018), so we reproduced it first. The method ranking reproduces, but the headline score lies beyond all 200 user splits we drew. Convergence and batch size were ruled out. On average SerRec beats “rank unpopular films first” by only +0.022.</p>
+      </div>
+      <div>
+        <h3>What the data could and could not show</h3>
+        <ul class="checks">
+          <li><b>A popularity confound.</b> Each user was surveyed about their least popular liked films. In a regression, the model’s signal vanishes once popularity is controlled (−.51 for popularity, +.09 for the model’s rank).</li>
+          <li><b>A shuffled-history control.</b> Unexpectedness computed from someone else’s history should fail. With NeuMF distance it does (+.061 → +.011): a small signal that is genuinely personal.</li>
+          <li><b>An honest result.</b> At matched accuracy (−3% NDCG@10), Explore Mode moves judged serendipity in the right direction, but the interval includes zero. It does reliably raise coverage, long-tail exposure and diversity.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Stack: Python, PyTorch (GMF, MLP, NeuMF, BPR-MF), L-BFGS heads, Streamlit, SLURM on Ruche A100s (about 6 GPU-hours for the full data), unit tests for leakage and frozen-backbone invariants. Report in the CVPR template. <a href="https://github.com/taanakoum/Deep-Learning-Project" target="_blank" rel="noopener">github.com/taanakoum/Deep-Learning-Project</a></p>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="pareto" aria-labelledby="pareto-h">
+  <div class="wrap">
+    <p class="kicker">Decision Modelling project, CentraleSupélec, team of three with Dana Saad and Nandigama Lakshmi Supraja, defended 26 November 2026</p>
+    <h2 id="pareto-h">Staffing under pressure: the exact price of every choice</h2>
+    <div class="cols">
+      <p class="lead">A consulting firm has more project work than people: 135 person-days of demand for 102 available. Which projects should it take, and who works on what each day? We modelled the problem as a three-objective MILP and computed every non-dominated schedule. A manager then sees what each choice costs, instead of being handed one “optimal” answer.</p>
+      <ul class="why">
+        <li><b>Three stakeholders.</b> The company wants profit, the client a short longest project, and the staff few projects each.</li>
+        <li><b>Exact, not approximate.</b> The ε-constraint method over every integer pair of limits, each solve proven optimal by Gurobi. Reusing proven answers cut 368 solves to 47.</li>
+        <li><b>Checked five ways.</b> The checks include a second solver and brute-force enumeration of 1,438,749 schedules on 40 small instances.</li>
+      </ul>
+    </div>
+
+    <h3>Ask the front a question</h3>
+    <div class="pe" data-pareto>
+      <div class="pe-ctl">
+        <p class="pe-q">Maximise profit, with no project longer than <output id="pe-dv">5</output> days and nobody on more than <output id="pe-qv">5</output> projects.</p>
+        <label class="pe-lab" for="pe-d">Longest project, days</label>
+        <input type="range" id="pe-d" min="2" max="12" step="1" value="5">
+        <label class="pe-lab" for="pe-q">Projects per person</label>
+        <input type="range" id="pe-q" min="1" max="7" step="1" value="5">
+        <div class="pe-presets" role="group" aria-label="Preset choices">
+          <button type="button" class="chip-btn" data-d="12" data-q="7">Maximum profit</button>
+          <button type="button" class="chip-btn is-on" data-d="5" data-q="5">Our recommendation</button>
+          <button type="button" class="chip-btn" data-d="12" data-q="3">Staff first</button>
+          <button type="button" class="chip-btn" data-d="4" data-q="7">Speed first</button>
+        </div>
+        <div class="pe-ans" aria-live="polite">
+          <span class="pe-big" id="pe-p">389</span>
+          <span class="pe-sub" id="pe-s">94% of the maximum (413). Schedule found: longest project 5 days, at most 5 projects per person.</span>
+        </div>
+      </div>
+      <figure class="pe-fig">
+        <svg class="pe-svg" viewBox="0 0 520 330" role="img" aria-label="Scatter plot of the 46 non-dominated schedules of the medium instance, profit against longest project; the schedules that respect the chosen limits are highlighted and the best of them is ringed." id="pe-svg"></svg>
+        <figcaption><span class="pe-k pe-k1"></span>within your limits <span class="pe-k pe-k2"></span>outside them <span class="pe-k pe-k3"></span>best answer. Dot size shows projects per person. Medium instance: 5 people, 15 projects, 22 days.</figcaption>
+      </figure>
+    </div>
+
+    <div class="three">
+      <div class="find">
+        <h4>The first steps are almost free</h4>
+        <p>Going from 5 to 4 projects per person costs 1.9% of profit, and capping projects at 5 days instead of 8 costs 1.7%. After that the price collapses: one project per person costs 53%.</p>
+      </div>
+      <div class="find">
+        <h4>Weighted sums miss answers</h4>
+        <p>17 of the 46 medium trade-offs sit in “dents” of the front that no weighting can reach. On the toy instance a weighted sum found 6 of 10 points in 45 solves; the ε-constraint found all 10 in 11.</p>
+      </div>
+      <div class="find">
+        <h4>Same profit, different lives</h4>
+        <p>On the large instance, the proven maximum of 817 is reached three ways: no project over 8 days, or nobody on more than 7 projects. A profit-only model shows just one of them.</p>
+      </div>
+    </div>
+
+    <div class="shots shots-one">
+      <figure class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div><a href="assets/compuopti-schedule.png" target="_blank" rel="noopener" aria-label="Open the schedule full size"><img src="assets/compuopti-schedule.png" alt="Gantt-style grid of the most profitable medium schedule: five people over 22 days, each cell showing the project number and skill, with leave days in grey." width="1841" height="653" loading="lazy"></a><figcaption>Decision space: the most profitable medium schedule (413). Each cell is one person-day: project and skill. Grey is leave. Every rule can be checked by eye.</figcaption></figure>
+    </div>
+
+    <div class="two">
+      <div>
+        <h3>Three instances, honestly labelled</h3>
+        <div class="tbl-wrap">
+        <table>
+          <thead><tr><th></th><th>Toy</th><th>Medium</th><th>Large</th></tr></thead>
+          <tbody>
+            <tr><td>Staff, projects, days</td><td>3, 5, 5</td><td>5, 15, 22</td><td>6, 25, 36</td></tr>
+            <tr><td>Demand / capacity</td><td>1.08</td><td>1.32</td><td>1.41</td></tr>
+            <tr><td>Trade-offs found</td><td>10</td><td>46</td><td>15</td></tr>
+            <tr><td>Maximum profit</td><td>65</td><td>413</td><td>817, proven</td></tr>
+            <tr><td>Run time</td><td>1 s</td><td>82 min</td><td>57 min</td></tr>
+            <tr><td>Status</td><td class="ok">exact</td><td class="ok">exact</td><td class="held">approximation</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="note">The large model has 5,054 variables, so a full exact scan was out of reach. We coarsened the grid and capped each solve at 60 s, proved the maximum of 817 separately, and say so.</p>
+      </div>
+      <div>
+        <h3>How we know it is right</h3>
+        <ul class="checks">
+          <li><b>Every schedule re-checked.</b> <code>verify()</code> re-reads all 71 reported schedules (skills, leave, one task a day, exact coverage) and recomputes the three goals from scratch.</li>
+          <li><b>Every point probed.</b> Three extra solves per point try to beat it on one goal without losing on the others.</li>
+          <li><b>Nothing missed.</b> 300 schedules optimised in random directions are all dominated by the front.</li>
+          <li><b>Independent ground truth.</b> HiGHS reproduces the toy front, and brute force over 40 tiny instances gives identical fronts every time.</li>
+        </ul>
+      </div>
+    </div>
+    <h3>What I learned</h3>
+    <blockquote>A solve that stops at its time limit gives a feasible schedule, not the best one. A 60-second limit on the medium instance left 10 of its 43 points dominated and missed 13 real trade-offs. Our checks caught two bugs with that same root cause, so we now call a front exact only when every solve is proven.</blockquote>
+    <p class="note">Stack: Python, Gurobi (gurobipy), HiGHS, NumPy, Matplotlib, Jupyter; a seeded instance generator for the scaling study. <a href="https://github.com/dana-saad/Staffing_collaborators_project" target="_blank" rel="noopener">github.com/dana-saad/Staffing_collaborators_project</a></p>
+  </div>
+</section>
+
+<section class="sec" id="gameai" aria-labelledby="gameai-h">
+  <div class="wrap">
+    <p class="kicker">Foundations of AI team project, CentraleSupélec, team of five, October to November 2026</p>
+    <h2 id="gameai-h">MCTS type-R: five game AIs, merged into the one that wins</h2>
+    <div class="cols">
+      <p class="lead">Vampires vs Werewolves is a two-player strategy game on a grid. Armies convert human houses, split up and fight battles decided by dice. Each move must be sent within two seconds, AI libraries are not allowed, and one illegal move loses the game. Each of us built a different AI. We measured them against each other on shared arenas and merged only what still won on maps never used for tuning.</p>
+      <ul class="why">
+        <li><b>My founder bot, Splitter.</b> Monte Carlo Tree Search over about 15 joint plans per turn, sending exact-size detachments to several houses at once while the main army stays safe.</li>
+        <li><b>The real rules first.</b> I probed and disassembled the official server and found two battle rules that differ from the written brief. Both findings spread to the whole team.</li>
+        <li><b>The final model.</b> type-R merges my Splitter with Ronita’s dice-driven rollouts. The team chose it as its competition bot.</li>
+      </ul>
+    </div>
+
+    <h3>From five, to two, to one</h3>
+    <div class="dg-scroll"><svg class="diagram" viewBox="0 0 1060 352" role="img" aria-label="Family tree of the game AIs. Five founders: Splitter (Mohammad, MCTS), RaceMCTS (Ronita, MCTS), Apex (Othmane, alpha-beta), Expecti (Dana, expectiminimax) and Root-Parallel MCTS (Harsha). Splitter and RaceMCTS merged into Splitter-R; Expecti, with the alpha-beta line Apex pioneered, became DeepAgent. Splitter-R, with good-odds strikes and a desperate-opponent model, became type-R, the team's competition model; DeepAgent and Root-Parallel served as benchmarks." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ahf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><g class="nd" style="--i:0.1"><text class="ch" x="10" y="20">The five: one bot per teammate, from 15 October</text></g><g class="nd" style="--i:0.2"><rect class="bx bx-t" x="10" y="32" width="190" height="70" rx="8"/><text class="tt" x="105.0" y="63" text-anchor="middle">Splitter</text><text class="ts" x="105.0" y="81" text-anchor="middle">Mohammad · MCTS</text></g><g class="nd" style="--i:0.45"><rect class="bx " x="222" y="32" width="190" height="70" rx="8"/><text class="tt" x="317.0" y="63" text-anchor="middle">RaceMCTS</text><text class="ts" x="317.0" y="81" text-anchor="middle">Ronita · MCTS</text></g><g class="nd" style="--i:0.7"><rect class="bx " x="434" y="32" width="190" height="70" rx="8"/><text class="tt" x="529.0" y="63" text-anchor="middle">Apex</text><text class="ts" x="529.0" y="81" text-anchor="middle">Othmane · alpha-beta</text></g><g class="nd" style="--i:0.95"><rect class="bx " x="646" y="32" width="190" height="70" rx="8"/><text class="tt" x="741.0" y="63" text-anchor="middle">Expecti</text><text class="ts" x="741.0" y="81" text-anchor="middle">Dana · expectiminimax</text></g><g class="nd" style="--i:1.2"><rect class="bx " x="858" y="32" width="190" height="70" rx="8"/><text class="tt" x="953.0" y="63" text-anchor="middle">Root-Parallel</text><text class="ts" x="953.0" y="81" text-anchor="middle">Harsha · parallel MCTS</text></g><g class="nd" style="--i:2.2"><text class="ch" x="10" y="192">The two</text></g><g class="nd" style="--i:2.2"><rect class="bx bx-t" x="116" y="152" width="220" height="70" rx="8"/><text class="tt" x="226.0" y="183" text-anchor="middle">Splitter-R</text><text class="ts" x="226.0" y="201" text-anchor="middle">merged MCTS: Mohammad × Ronita</text></g><g class="nd" style="--i:2.4"><rect class="bx " x="540" y="152" width="220" height="70" rx="8"/><text class="tt" x="650.0" y="183" text-anchor="middle">DeepAgent</text><text class="ts" x="650.0" y="201" text-anchor="middle">merged alpha-beta: Dana</text></g><g class="nd" style="--i:4.2"><text class="ch" x="10" y="312">The one</text></g><g class="nd" style="--i:4.2"><rect class="bx bx-o" x="330" y="272" width="260" height="70" rx="8"/><text class="tt" x="460.0" y="303" text-anchor="middle">MCTS type-R</text><text class="ts" x="460.0" y="321" text-anchor="middle">the team’s competition model</text></g><g class="ed" style="--i:1.6"><path class="ar" pathLength="1" d="M105,102 C105,130 226,124 226,150" marker-end="url(#ahf)"/></g><g class="ed" style="--i:1.7"><path class="ar" pathLength="1" d="M317,102 C317,130 226,124 226,150" marker-end="url(#ahf)"/></g><g class="ed" style="--i:1.8"><path class="ar ar-d" d="M529,102 C529,130 650,124 650,150" marker-end="url(#ahf)"/></g><g class="ed" style="--i:1.9"><path class="ar" pathLength="1" d="M741,102 C741,130 650,124 650,150" marker-end="url(#ahf)"/></g><g class="ed" style="--i:3.6"><path class="ar" pathLength="1" d="M226,222 C226,252 460,244 460,270" marker-end="url(#ahf)"/></g><g class="ed" style="--i:3.8"><path class="ar ar-d" d="M650,222 C650,252 470,244 470,270" marker-end="url(#ahf)"/></g><g class="ed" style="--i:3.9"><path class="ar ar-d" d="M953,102 L953,307 L592,307" marker-end="url(#ahf)"/></g><g class="nd" style="--i:3.0"><text class="lb" x="330" y="128">dice-driven rollouts</text><text class="lb" x="214" y="252" text-anchor="end">+ good-odds strikes</text><text class="lb" x="214" y="267" text-anchor="end">+ desperate-opponent model</text><text class="lb" x="672" y="256">benchmark: type-R wins 62.5%</text><text class="lb" x="940" y="200" text-anchor="end">benchmarked;</text><text class="lb" x="940" y="215" text-anchor="end">settings screened</text></g></svg></div>
+    <p class="legend"><span class="lg lg-t"></span>my code <span class="lg lg-o"></span>final model <span class="lg-line"></span>code or ideas merged <span class="lg-line lg-dash"></span>lesson, benchmark or selection</p>
+
+    <h3>How type-R decides a move, about 3,000 times in 1.5 seconds</h3>
+    <ol class="stages loop">
+      <li class="done"><b>Select</b><span>follow the best UCT score, with a planner prior that fades</span></li>
+      <li class="done"><b>Replay</b><span>re-apply plans with fresh dice for every battle</span></li>
+      <li class="done"><b>Expand</b><span>add one legal plan, progressive widening</span></li>
+      <li class="done"><b>Roll out</b><span>both sides play on: 6 plies in contact, 2 elsewhere</span></li>
+      <li class="done"><b>Evaluate</b><span>P(win): tactics, race to the houses, exposure</span></li>
+      <li class="done"><b>Back up</b><span>each node scored from the side that moves there</span></li>
+      <li class="now"><b>Play</b><span>most visited plan, checked against the server’s rules</span></li>
+    </ol>
+    <p class="note">The opponent is not a reflex agent in the tree: it plays its best reply from its own 12 candidate plans, strikes first from 30% odds, and strikes from 10% when it is losing. A losing bot has nothing to lose, and that one detail came from a lost game.</p>
+
+    <dl class="results">
+      <div><dt>Over its predecessor, 4 unseen map families</dt><dd>+8.0 ± 2.1</dd></div>
+      <div><dt>Games in validation campaigns</dt><dd><span data-count="2444">2,444</span></dd></div>
+      <div><dt>Illegal moves</dt><dd>0</dd></div>
+      <div><dt>Ideas measured and declined</dt><dd><span data-count="49">49</span></dd></div>
+    </dl>
+
+    <div class="two">
+      <div>
+        <h3>Against every teammate’s bot</h3>
+        <div class="bars bars-wide bars-half" role="img" aria-label="type-R score against each teammate's bot: Apex alpha-beta 80.4%, RaceMCTS 76%, root-parallel MCTS on one core 71.4%, DeepAgent alpha-beta 62.5%.">
+          <p class="bars-h">type-R’s score, both sides of every map (50% = even)</p>
+          <div class="bar-r"><span>Apex, alpha-beta</span><div class="trk"><i style="width:80.4%"></i><b class="lim" aria-hidden="true"></b></div><em>80%</em></div>
+          <div class="bar-r"><span>RaceMCTS</span><div class="trk"><i style="width:76%"></i><b class="lim" aria-hidden="true"></b></div><em>76%</em></div>
+          <div class="bar-r"><span>Root-parallel</span><div class="trk"><i style="width:71.4%"></i><b class="lim" aria-hidden="true"></b></div><em>71%</em></div>
+          <div class="bar-r"><span>DeepAgent</span><div class="trk"><i style="width:62.5%"></i><b class="lim" aria-hidden="true"></b></div><em>63%</em></div>
+        </div>
+        <p class="note">From three shared arenas built by three team members, counting only reproducible runs that state both bots’ versions. Under real tournament conditions: 9 wins, 1 draw, 2 losses, no timeouts.</p>
+      </div>
+      <div>
+        <h3>Screens lie: validate on data you never touched</h3>
+        <figure class="fold-fig"><svg class="chart screens" viewBox="0 0 560 264" role="img" aria-label="Screen result against validation on unseen maps, in points of win rate, for six ideas: Splitter-R merge +5.8 to +5.9; tempo fix +13.3 to +1.4; safer race plans +12.5 to +1.4; endgame kiting +11.3 to -0.6; HMM opponent model +10.4 to -11.9; interception +2.6 to -3.5." xmlns="http://www.w3.org/2000/svg"><line class="g-grid" x1="210.0" y1="22" x2="210.0" y2="238"/><text class="g-tick" x="210.0" y="256" text-anchor="middle">-15</text><line class="g-grid" x1="265.0" y1="22" x2="265.0" y2="238"/><text class="g-tick" x="265.0" y="256" text-anchor="middle">-10</text><line class="g-grid" x1="320.0" y1="22" x2="320.0" y2="238"/><text class="g-tick" x="320.0" y="256" text-anchor="middle">-5</text><line class="g-zero" x1="375.0" y1="22" x2="375.0" y2="238"/><text class="g-tick" x="375.0" y="256" text-anchor="middle">0</text><line class="g-grid" x1="430.0" y1="22" x2="430.0" y2="238"/><text class="g-tick" x="430.0" y="256" text-anchor="middle">+5</text><line class="g-grid" x1="485.0" y1="22" x2="485.0" y2="238"/><text class="g-tick" x="485.0" y="256" text-anchor="middle">+10</text><line class="g-grid" x1="540.0" y1="22" x2="540.0" y2="238"/><text class="g-tick" x="540.0" y="256" text-anchor="middle">+15</text><g class="sc-row sc-keep" style="--k:0"><text class="g-tick sc-lab" x="190" y="44" text-anchor="end">Splitter-R merge (adopted)</text><line class="sc-link" x1="438.8" y1="40" x2="439.9" y2="40"/><circle class="sc-a" cx="438.8" cy="40" r="5.5"/><circle class="sc-b" cx="439.9" cy="40" r="5.5"/></g><g class="sc-row" style="--k:1"><text class="g-tick sc-lab" x="190" y="78" text-anchor="end">Tempo fix</text><line class="sc-link" x1="521.3" y1="74" x2="390.4" y2="74"/><circle class="sc-a" cx="521.3" cy="74" r="5.5"/><circle class="sc-b" cx="390.4" cy="74" r="5.5"/></g><g class="sc-row" style="--k:2"><text class="g-tick sc-lab" x="190" y="112" text-anchor="end">Safer race plans</text><line class="sc-link" x1="512.5" y1="108" x2="390.4" y2="108"/><circle class="sc-a" cx="512.5" cy="108" r="5.5"/><circle class="sc-b" cx="390.4" cy="108" r="5.5"/></g><g class="sc-row" style="--k:3"><text class="g-tick sc-lab" x="190" y="146" text-anchor="end">Endgame kiting</text><line class="sc-link" x1="499.3" y1="142" x2="368.4" y2="142"/><circle class="sc-a" cx="499.3" cy="142" r="5.5"/><circle class="sc-b" cx="368.4" cy="142" r="5.5"/></g><g class="sc-row" style="--k:4"><text class="g-tick sc-lab" x="190" y="180" text-anchor="end">HMM opponent model</text><line class="sc-link" x1="489.4" y1="176" x2="244.1" y2="176"/><circle class="sc-a" cx="489.4" cy="176" r="5.5"/><circle class="sc-b" cx="244.1" cy="176" r="5.5"/></g><g class="sc-row" style="--k:5"><text class="g-tick sc-lab" x="190" y="214" text-anchor="end">Interception</text><line class="sc-link" x1="403.6" y1="210" x2="336.5" y2="210"/><circle class="sc-a" cx="403.6" cy="210" r="5.5"/><circle class="sc-b" cx="336.5" cy="210" r="5.5"/></g></svg>
+          <figcaption><span class="lg lg-va"></span>screen, on tuning maps <span class="lg lg-tr"></span>validation, on unseen maps and opponents (points of win rate). Almost every screen winner shrank or reversed. The one that held was the merge, an idea with a mechanism found in lost games.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="three">
+      <div class="find">
+        <h4>Measured, not assumed</h4>
+        <p>Paired games on the same maps, sides and dice, each validation on a fresh map family used once, and opponent styles that no teammate plays. Decision rules were written down before the games.</p>
+      </div>
+      <div class="find">
+        <h4>The 21% strike</h4>
+        <p>Leading 40 to 26, my bot stepped next to an enemy group of 17. The enemy attacked at 21% odds, won and wiped out our army. Modelling the desperate opponent fixed it: 6 of 6 searches now stay out of reach.</p>
+      </div>
+      <div class="find">
+        <h4>Tournament-safe</h4>
+        <p>Five independent layers guarantee a legal move, including a watchdog that answers by 1.8 s. Plain Python standard library on one core, with 48 tests from rule fuzzing to full games against a fake server.</p>
+      </div>
+    </div>
+    <p class="note">Stack: Python 3.8 standard library only (no AI, tree or graph libraries), a paired benchmark arena with resumable runs, a protocol-exact fake server, unittest. My branch: <a href="https://github.com/Othmane197/FIA-VampiresVSWerewolves/tree/mohammad" target="_blank" rel="noopener">github.com/Othmane197/FIA-VampiresVSWerewolves</a></p>
   </div>
 </section>
 
@@ -497,7 +835,7 @@
       <li><time>2021–2025</time><div><h4>BEng Mechatronics Engineering, Rafik Hariri University, Lebanon</h4><p>Graduated with distinction, GPA 85.65/100 (French equivalent: mention Très Bien); Dean’s and President’s honour lists. Also built: SI engine simulation in MATLAB, smart parking in TIA Portal, HVAC design to ASHRAE.</p></div></li>
       <li><time>May–Jun 2025</time><div><h4>Automotive Diagnostics Intern, Bassoul &amp; Hneine (BMW, Renault), Beirut</h4><p>Read fault codes alongside live ECU sensor data, correlating codes with measured behaviour instead of swapping parts on a code alone.</p></div></li>
       <li><time>Aug–Oct 2025</time><div><h4>Reliability &amp; Controls Engineering Intern, Ciment de Sibline, Lebanon</h4><p>Programmed and validated PLC ladder logic (TIA Portal) for the cooling sequence and gear-rim lubrication of a ball mill whose downtime halts the line. Trended SCADA signals against alarm thresholds to find early warnings of lubrication, cooling and drive faults.</p></div></li>
-      <li><time>2026–2027</time><div><h4>MSc Artificial Intelligence, CentraleSupélec, Université Paris-Saclay</h4><p>Machine learning, deep learning, computer vision, NLP and LLMs, reinforcement learning, MLOps. Spring 2027: advanced deep learning, predictive maintenance, AI planning, multi-agent systems.</p></div></li>
+      <li><time>2026–2027</time><div><h4>MSc Artificial Intelligence, CentraleSupélec, Université Paris-Saclay</h4><p>Machine learning, deep learning, computer vision, NLP and LLMs, reinforcement learning, MLOps, decision modelling, foundations of AI. Autumn 2026 team projects: a serendipity recommender, an exact multi-objective staffing optimiser and a game-playing MCTS agent. Spring 2027: advanced deep learning, predictive maintenance, AI planning, multi-agent systems.</p></div></li>
       <li class="now"><time>Oct 2026–now</time><div><h4>Research, multimodal foundation models for predictive maintenance, LGI</h4><p>Building one model that fuses sensors, images and text, adapts from a few labels and says how sure it is; within it, RUL-Fuse forecasts the remaining life of milling tools.</p></div></li>
     </ol>
   </div>
@@ -506,39 +844,48 @@
 <section class="sec sec-alt" id="skills" aria-labelledby="skills-h">
   <div class="wrap">
     <h2 id="skills-h">The toolbox, in use</h2>
-    <p class="lead narrow">Where each concept has actually been applied, across five projects.</p>
+    <p class="lead narrow">Where each concept has actually been applied, across eight projects.</p>
     <div class="tbl-wrap">
     <table class="matrix">
-      <thead><tr><th>Concept</th><th>Predictive maintenance</th><th>OmniFuser</th><th>RUL-Fuse</th><th>Agentic RAG</th><th>Smart walker</th></tr></thead>
+      <thead><tr><th>Concept</th><th>Pred. maint.</th><th>OmniFuser</th><th>RUL-Fuse</th><th>Agentic RAG</th><th>Explore Mode</th><th>CompuOpti</th><th>type-R</th><th>Walker</th></tr></thead>
       <tbody>
-        <tr class="grp"><th colspan="6">Deep learning</th></tr>
-        <tr><td>Transformers and attention</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
-        <tr><td>CNNs</td><td></td><td class="y">●</td><td class="y">●</td><td></td><td></td></tr>
-        <tr><td>Graph attention (GAT)</td><td></td><td class="y">●</td><td class="y">●</td><td></td><td></td></tr>
-        <tr><td>Self-supervised and contrastive learning</td><td class="p">○</td><td></td><td></td><td></td><td></td></tr>
-        <tr><td>LoRA, PEFT fine-tuning</td><td class="p">○</td><td></td><td></td><td></td><td></td></tr>
-        <tr><td>Uncertainty and prediction intervals</td><td class="y">●</td><td></td><td class="y">●</td><td></td><td></td></tr>
-        <tr class="grp"><th colspan="6">AI engineering</th></tr>
-        <tr><td>Agent orchestration (LangGraph)</td><td></td><td></td><td></td><td class="y">●</td><td></td></tr>
-        <tr><td>Retrieval, reranking, structured output</td><td></td><td></td><td></td><td class="y">●</td><td></td></tr>
-        <tr><td>Evaluation and leakage-free benchmarking</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
-        <tr><td>CI, testing, experiment tracking</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td></td></tr>
-        <tr><td>GPU cluster, parallel training</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td></td><td></td></tr>
-        <tr class="grp"><th colspan="6">Software and data</th></tr>
-        <tr><td>APIs and databases (FastAPI, PostgreSQL)</td><td></td><td></td><td></td><td class="y">●</td><td></td></tr>
-        <tr><td>Background jobs (Celery, Redis)</td><td></td><td></td><td></td><td class="y">●</td><td></td></tr>
-        <tr><td>Security, multi-user isolation</td><td></td><td></td><td></td><td class="y">●</td><td></td></tr>
-        <tr class="grp"><th colspan="6">Sensing and robotics</th></tr>
-        <tr><td>Sensor fusion, signal processing</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td></td><td class="y">●</td></tr>
-        <tr><td>Speech and computer vision</td><td></td><td></td><td></td><td></td><td class="y">●</td></tr>
-        <tr><td>Real-time robotics (ROS)</td><td></td><td></td><td></td><td></td><td class="y">●</td></tr>
+        <tr class="grp"><th colspan="9">Deep learning</th></tr>
+        <tr><td>Transformers and attention</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td><td class="y">●</td></tr>
+        <tr><td>CNNs</td><td></td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Graph attention (GAT)</td><td></td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Recommender systems (NeuMF, BPR-MF)</td><td></td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td></tr>
+        <tr><td>Transfer learning on frozen features</td><td class="y">●</td><td class="y">●</td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td></tr>
+        <tr><td>Self-supervised and contrastive learning</td><td class="p">○</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>LoRA, PEFT fine-tuning</td><td class="p">○</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Uncertainty and prediction intervals</td><td class="y">●</td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr class="grp"><th colspan="9">AI engineering</th></tr>
+        <tr><td>Agent orchestration (LangGraph)</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Retrieval, reranking, structured output</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Evaluation and leakage-free benchmarking</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+        <tr><td>Paired tests, bootstrap intervals</td><td class="y">●</td><td class="y">●</td><td></td><td></td><td class="y">●</td><td></td><td class="y">●</td><td></td></tr>
+        <tr><td>CI, testing, experiment tracking</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td></td></tr>
+        <tr><td>GPU cluster, parallel training</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td></td><td class="y">●</td><td></td><td></td><td></td></tr>
+        <tr class="grp"><th colspan="9">Decision making and search</th></tr>
+        <tr><td>Mathematical optimisation (MILP, Gurobi, HiGHS)</td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td></tr>
+        <tr><td>Multi-objective trade-offs (Pareto fronts)</td><td></td><td></td><td></td><td></td><td class="y">●</td><td class="y">●</td><td></td><td></td></tr>
+        <tr><td>Tree search and game AI (MCTS, alpha-beta)</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td><td></td></tr>
+        <tr class="grp"><th colspan="9">Software and data</th></tr>
+        <tr><td>APIs and databases (FastAPI, PostgreSQL)</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Background jobs (Celery, Redis)</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Security, multi-user isolation</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Interactive demos (Streamlit)</td><td></td><td></td><td></td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td></tr>
+        <tr class="grp"><th colspan="9">Sensing and robotics</th></tr>
+        <tr><td>Sensor fusion, signal processing</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td><td></td><td class="y">●</td></tr>
+        <tr><td>Speech and computer vision</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td></tr>
+        <tr><td>Real-time robotics (ROS)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td></tr>
       </tbody>
     </table>
     </div>
     <p class="legend"><span class="mk">●</span> built and used <span class="mk">○</span> in progress</p>
 
     <dl class="skills">
-      <div><dt>Machine learning and AI</dt><dd>Python, PyTorch, scikit-learn, NumPy, Pandas, OpenCV; multimodal fusion, time series, anomaly detection, foundation models (DINOv2, MOMENT, PatchTST), uncertainty quantification, explainable AI</dd></div>
+      <div><dt>Machine learning and AI</dt><dd>Python, PyTorch, scikit-learn, NumPy, Pandas, OpenCV; multimodal fusion, time series, anomaly detection, foundation models (DINOv2, MOMENT, PatchTST), recommender systems (NeuMF, BPR-MF), transfer learning, uncertainty quantification, explainable AI</dd></div>
+      <div><dt>Optimisation and search</dt><dd>MILP modelling, Gurobi, HiGHS, multi-objective optimisation (ε-constraint, Pareto analysis); Monte Carlo Tree Search, alpha-beta, expectiminimax; paired benchmarking and validation on unseen data</dd></div>
       <div><dt>LLMs and RAG</dt><dd>LangGraph, LangChain, Docling, Qdrant (dense + BM25 hybrid), cross-encoder rerankers, FastEmbed (ONNX), Hugging Face, Sentence Transformers, structured output with Pydantic</dd></div>
       <div><dt>Backend and data</dt><dd>FastAPI, Pydantic, SQLAlchemy (async), Alembic, PostgreSQL, Redis, Celery, Streamlit, OpenTelemetry, server-sent events</dd></div>
       <div><dt>MLOps and HPC</dt><dd>SLURM, NVIDIA A100, Lightning AI, Linux, Git, GitHub Actions, pytest, Playwright, Ruff, Pyright, uv, experiment tracking</dd></div>

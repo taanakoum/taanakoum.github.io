@@ -98,7 +98,7 @@
 
   /* ---------- reveal on scroll ---------- */
   if (hasIO && !reduce) {
-    var groups = '.spec, .cap-grid, .soft, .stages, .three, .timeline, .skills';
+    var groups = '.spec, .cap-grid, .pj-grid, .soft, .stages, .three, .timeline, .skills';
     var targets = [];
     Array.prototype.forEach.call(d.querySelectorAll('.sec .wrap > *, .sheet .wrap > *, .contact-in > *'), function (el) {
       if (el.matches(groups)) {
@@ -206,6 +206,130 @@
       c.style.setProperty('--my', (e.clientY - r.top) + 'px');
     });
   });
+
+  /* ---------- project filter ---------- */
+  var pf = d.querySelector('.pf-filter'), pjs = d.querySelectorAll('.pj');
+  if (pf && pjs.length) {
+    var fbtns = pf.querySelectorAll('[data-f]');
+    Array.prototype.forEach.call(fbtns, function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-f');
+        Array.prototype.forEach.call(fbtns, function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+        Array.prototype.forEach.call(pjs, function (p) {
+          var show = f === 'all' || (' ' + p.getAttribute('data-tags') + ' ').indexOf(' ' + f + ' ') > -1;
+          p.hidden = !show;
+          if (show) p.classList.add('in');
+        });
+      });
+    });
+  }
+
+  /* ---------- Explore Mode slider (measured test-set values for each evaluated λ) ---------- */
+  var xp = d.querySelector('[data-explore]');
+  if (xp) {
+    var XL = ['1.0', '0.9', '0.8', '0.7', '0.6', '0.5', '0'];
+    var XD = {"dn":{"ndcg":[0.112,0.1032,0.0499,0.0176,0.0078,0.0041,0.0002],"coverage":[0.0995,0.1082,0.1932,0.2001,0.176,0.1633,0.1415],"tail":[0.0,0.0,0.0009,0.0078,0.0254,0.0474,0.189],"ser":[-0.02,0.006,0.019,0.048,0.066,0.077,0.083]},"dc":{"ndcg":[0.112,0.1083,0.0835,0.0226,0.0046,0.0014,0.0002],"coverage":[0.0994,0.1156,0.1938,0.2672,0.2071,0.1526,0.0387],"tail":[0.0,0.0001,0.0019,0.0323,0.1185,0.2575,0.9667],"ser":[-0.02,-0.004,0.021,0.034,0.039,0.008,0.036]},"u":{"ndcg":[0.112,0.0873,0.0257,0.0079,0.0037,0.0018,0.0],"coverage":[0.0995,0.1946,0.3724,0.3237,0.2399,0.1756,0.0151],"tail":[0.0,0.0001,0.0027,0.0239,0.0969,0.2575,1.0],"ser":[-0.02,-0.009,0.0,-0.011,-0.003,0.024,0.019]}};
+    var xr = xp.querySelector('input[type=range]'), xv = xp.querySelector('.xp-lv'), term = 'dn';
+    var xtb = xp.querySelectorAll('[data-term]');
+    function q(sel) { return xp.querySelector(sel); }
+    function sign(v, n) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(n); }
+    function pct(v) { return (v * 100).toFixed(v > 0 && v < 0.01 ? 2 : 1) + '%'; }
+    function draw() {
+      var i = +xr.value, D = XD[term], base = D.ndcg[0];
+      var nd = D.ndcg[i], cov = D.coverage[i], tl = D.tail[i], se = D.ser[i], r = nd / base;
+      xv.textContent = XL[i];
+      xr.setAttribute('aria-valuetext', 'λ = ' + XL[i]);
+      q('[data-m="ndcg"]').textContent = nd.toFixed(nd < 0.01 ? 4 : 3);
+      q('[data-m="ndcg-r"]').textContent = Math.round(r * 100) + '% of the conventional list';
+      q('[data-m="cov"]').textContent = pct(cov);
+      q('[data-m="cov-r"]').textContent = (cov / D.coverage[0]).toFixed(1) + '× the conventional list';
+      q('[data-m="tail"]').textContent = pct(tl);
+      q('[data-m="ser"]').textContent = sign(se, 3);
+      q('[data-m="ser-r"]').textContent = 'conventional list: ' + sign(D.ser[0], 3) + ' (0 = chance)';
+      q('[data-b="ndcg"]').style.width = (r * 100).toFixed(1) + '%';
+      q('[data-b="cov"]').style.width = Math.min(100, cov / 0.4 * 100).toFixed(1) + '%';
+      q('[data-b="tail"]').style.width = (tl * 100).toFixed(1) + '%';
+      var sb = q('[data-b="ser"]'), w = Math.min(50, Math.abs(se) / 0.1 * 50);
+      sb.style.width = w.toFixed(1) + '%'; sb.style.left = (se >= 0 ? 50 : 50 - w).toFixed(1) + '%';
+      sb.classList.toggle('neg', se < 0);
+      var note;
+      if (i === 0) note = 'λ = 1 is the conventional NeuMF list. On its own it ranks the films users judged serendipitous slightly worse than chance.';
+      else if (r >= 0.75) note = 'Mild exploration: relevance keeps ' + Math.round(r * 100) + '% of its value while the list starts to change. This is the setting validation picked at a 5% accuracy budget.';
+      else if (r >= 0.3) note = 'The knee: relevance falls fast from here while coverage keeps rising.';
+      else note = 'Deep exploration: relevance is mostly gone. The serendipity gain arrives where accuracy has already been spent, so at matched accuracy it is not significant.';
+      if (term === 'dn' && i === 0) note += ' Switch the term or move the slider to compare.';
+      if (cov < 0.05) note += ' Coverage collapses: every user now receives the same obscure titles.';
+      else if (tl > 0.15) note += ' Popularity-aware terms reach the long tail; NeuMF distance mainly diversifies genres.';
+      q('[data-m="note"]').textContent = note;
+    }
+    xr.addEventListener('input', draw);
+    Array.prototype.forEach.call(xtb, function (b) {
+      b.addEventListener('click', function () {
+        term = b.getAttribute('data-term');
+        Array.prototype.forEach.call(xtb, function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+        draw();
+      });
+    });
+    draw();
+  }
+
+  /* ---------- Pareto explorer (exact medium front: profit, longest project, projects per person) ---------- */
+  var pe = d.querySelector('[data-pareto]');
+  if (pe) {
+    var PF = [[413,10,5],[413,8,6],[411,7,6],[411,6,7],[410,8,5],[408,6,6],[406,5,7],[405,12,4],[404,9,4],[403,6,5],[403,5,6],[401,8,4],
+      [389,5,5],[386,7,4],[385,6,4],[382,12,3],[380,4,7],[379,9,3],[374,4,6],[370,8,3],[365,5,4],[356,4,5],[346,7,3],[343,6,3],
+      [331,4,4],[326,12,2],[325,9,2],[322,5,3],[305,8,2],[279,4,3],[265,3,6],[250,3,5],[245,6,2],[232,5,2],[225,3,4],[210,4,2],
+      [195,3,3],[194,12,1],[180,8,1],[155,3,2],[130,6,1],[120,5,1],[90,4,1],[80,3,1],[30,2,1]];
+    var NS = 'http://www.w3.org/2000/svg', svg = d.getElementById('pe-svg');
+    var dr = d.getElementById('pe-d'), qr = d.getElementById('pe-q');
+    var X0 = 48, X1 = 505, Y0 = 290, Y1 = 14;
+    function sx(v) { return X0 + (v - 2) / 10 * (X1 - X0); }
+    function sy(v) { return Y0 - v / 420 * (Y0 - Y1); }
+    function el(n, a, txt) { var e = d.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+    var peCap = el('rect', { 'class': 'pe-cap', x: X0, y: Y1, height: Y0 - Y1, width: 0 });
+    [0, 100, 200, 300, 400].forEach(function (p) { el('line', { 'class': 'g-grid', x1: X0, x2: X1, y1: sy(p), y2: sy(p) }); el('text', { 'class': 'g-tick', x: X0 - 8, y: sy(p) + 4, 'text-anchor': 'end' }, p); });
+    for (var dd = 2; dd <= 12; dd++) el('text', { 'class': 'g-tick', x: sx(dd), y: Y0 + 18, 'text-anchor': 'middle' }, dd);
+    el('text', { 'class': 'g-tick', x: X1, y: Y0 + 36, 'text-anchor': 'end' }, 'longest project (days) →');
+    el('text', { 'class': 'g-tick', x: X0 - 8, y: Y1 - 2, 'text-anchor': 'end' }, 'profit');
+    var lim = el('line', { 'class': 'pe-lim', y1: Y1, y2: Y0 }), limT = el('text', { 'class': 'pe-lt', y: Y0 - 8 });
+    var stair = el('path', { 'class': 'pe-st' });
+    var dots = PF.map(function (p) {
+      var c = el('circle', { 'class': 'pe-dot', cx: sx(p[1]).toFixed(1), cy: sy(p[0]).toFixed(1), r: (3 + p[2] * 0.95).toFixed(1) });
+      var t = d.createElementNS(NS, 'title'); t.textContent = 'Profit ' + p[0] + ', longest project ' + p[1] + ' days, at most ' + p[2] + ' projects per person'; c.appendChild(t);
+      return c;
+    });
+    var ring = el('circle', { 'class': 'pe-ring', r: 14, cx: 0, cy: 0 });
+    var presets = pe.querySelectorAll('[data-d]');
+    function upd() {
+      var D = +dr.value, Q = +qr.value, best = null;
+      PF.forEach(function (p, i) {
+        var ok = p[1] <= D && p[2] <= Q;
+        dots[i].setAttribute('class', 'pe-dot' + (ok ? ' on' : ''));
+        if (ok && (!best || p[0] > best[0] || (p[0] === best[0] && p[1] + p[2] < best[1] + best[2]))) best = p.concat(i);
+      });
+      dots[best[3]].setAttribute('class', 'pe-dot best');
+      ring.setAttribute('cx', sx(best[1]).toFixed(1)); ring.setAttribute('cy', sy(best[0]).toFixed(1));
+      peCap.setAttribute('width', (sx(D) - X0 + 10).toFixed(1));
+      lim.setAttribute('x1', sx(D) + 10); lim.setAttribute('x2', sx(D) + 10);
+      limT.setAttribute('x', sx(D) + 4); limT.setAttribute('text-anchor', 'end'); limT.textContent = '≤ ' + D + ' days';
+      var path = '';
+      for (var k = 2; k <= 12; k++) {
+        var b = 0; PF.forEach(function (p) { if (p[1] <= k && p[2] <= Q && p[0] > b) b = p[0]; });
+        path += (k === 2 ? 'M' : ' H' + sx(k).toFixed(1) + ' V') + (k === 2 ? sx(k).toFixed(1) + ',' : '') + sy(b).toFixed(1);
+      }
+      stair.setAttribute('d', path);
+      d.getElementById('pe-dv').textContent = D; d.getElementById('pe-qv').textContent = Q;
+      d.getElementById('pe-p').textContent = best[0];
+      d.getElementById('pe-s').textContent = Math.round(best[0] / 413 * 100) + '% of the maximum (413). Best schedule within these limits: longest project ' + best[1] + ' days, at most ' + best[2] + ' project' + (best[2] > 1 ? 's' : '') + ' per person.' + (best[0] === 413 ? ' Loosening further changes nothing.' : '');
+      dr.setAttribute('aria-valuetext', D + ' days'); qr.setAttribute('aria-valuetext', Q + (Q > 1 ? ' projects' : ' project'));
+      Array.prototype.forEach.call(presets, function (b) { b.classList.toggle('is-on', +b.getAttribute('data-d') === D && +b.getAttribute('data-q') === Q); });
+    }
+    dr.addEventListener('input', upd); qr.addEventListener('input', upd);
+    Array.prototype.forEach.call(presets, function (b) {
+      b.addEventListener('click', function () { dr.value = b.getAttribute('data-d'); qr.value = b.getAttribute('data-q'); upd(); });
+    });
+    upd();
+  }
 
   var yr = d.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();
