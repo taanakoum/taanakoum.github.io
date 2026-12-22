@@ -331,6 +331,38 @@
     upd();
   }
 
+  // Robot swarm: measured mean steps to clean the reference world (10 worlds), by fleet size
+  var sw = d.querySelector('[data-swarm]');
+  if (sw) {
+    var SW = {
+      5: { v: { mem: 110.3, comm: 102.3, near: 110.7, mn: 115.1, plan: 99.7 }, note: 'With 5 robots, talking pays most: the message protocols are the best decentralised team, with a 3.6× smaller spread than memory alone. There are too few lone singles for pairing to help.' },
+      25: { v: { mem: 426.5, comm: 96.0, near: 65.0, mn: 62.0, plan: 69.0 }, note: 'At 25 robots, robots that simply head for the nearest known waste overtake the talkers, without sending a message. Memory alone takes 426 steps: everyone chases the same wastes.' },
+      60: { v: { mem: 764.1, comm: 123.0, near: 60.8, mn: 55.4, plan: 54.2 }, note: 'From 60 robots up, pairing robots that each hold a single waste wins: over 50 worlds of 60 to 300 robots, decentralised pairing is 14.2 ± 4.7% faster than the nearest-waste rule.' },
+      125: { v: { mem: 781.3, comm: 125.7, near: 58.7, mn: 52.1, plan: 47.4 }, note: 'The central planner, working only from what robots report, is fastest here. Decentralised pairing gets more than half of its gain with short pairing messages alone.' },
+      300: { v: { mem: 930.9, comm: 103.9, near: 62.3, mn: 48.5, plan: 50.8 }, note: 'Memory-only robots now fail 1 run in 10. Talking keeps every run finishing, but costs about 911,000 message deliveries per run. Decentralised pairing is the fastest of all.' }
+    };
+    var SWN = { mem: 'memory only', comm: 'talking robots', near: 'nearest waste', mn: 'pairing singles', plan: 'the central planner' };
+    var rows = sw.querySelectorAll('[data-k]'), fb = sw.querySelectorAll('[data-n]');
+    var setFleet = function (n) {
+      var s = SW[n], best = null;
+      Object.keys(s.v).forEach(function (k) { if (!best || s.v[k] < s.v[best]) best = k; });
+      Array.prototype.forEach.call(rows, function (r) {
+        var k = r.getAttribute('data-k'), v = s.v[k], bar = r.querySelector('.trk i'), over = v > 200;
+        bar.style.width = (over ? 100 : v / 2).toFixed(1) + '%';
+        bar.className = over ? 'over' : (k === best ? 'best' : '');
+        r.classList.toggle('is-best', k === best); r.classList.toggle('is-over', over);
+        r.querySelector('em').textContent = v.toFixed(1);
+      });
+      d.getElementById('sw-n').textContent = n;
+      d.getElementById('sw-best').textContent = s.v[best].toFixed(1);
+      d.getElementById('sw-bs').textContent = 'steps for the fastest team: ' + SWN[best];
+      d.getElementById('sw-note').textContent = s.note;
+      Array.prototype.forEach.call(fb, function (b) { var on = +b.getAttribute('data-n') === n; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    };
+    Array.prototype.forEach.call(fb, function (b) { b.addEventListener('click', function () { setFleet(+b.getAttribute('data-n')); }); });
+    setFleet(300);
+  }
+
   var yr = d.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();
 })();

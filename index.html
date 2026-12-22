@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohammad Taan Al Akoum | AI & ML Engineer</title>
 <script>try{var s=localStorage.getItem("theme");if(s)document.documentElement.setAttribute("data-theme",s)}catch(e){}document.documentElement.classList.add("js")</script>
-<meta name="description" content="AI and machine learning engineer, MSc AI at CentraleSupélec: multimodal deep learning for predictive maintenance, a production-grade agentic RAG platform, a controllable recommender, exact multi-objective optimisation, a game-playing MCTS agent and robotics, shipped as tested code. Looking for a 6-month internship from April/May 2027.">
+<meta name="description" content="AI and machine learning engineer, MSc AI at CentraleSupélec: multimodal deep learning for predictive maintenance, a production-grade agentic RAG platform, a controllable recommender, exact multi-objective optimisation, a game-playing MCTS agent, a self-organising robot swarm and robotics, shipped as tested code. Looking for a 6-month internship from April/May 2027.">
 <meta name="author" content="Mohammad Taan Al Akoum">
 <meta name="theme-color" content="#F6F8F7">
 <link rel="canonical" href="https://taanakoum.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mohammad Taan Al Akoum | AI & ML Engineer">
-<meta property="og:description" content="Multimodal deep learning, a production-grade agentic RAG platform, recommenders, optimisation, game AI and autonomous robots, built and tested end to end. Seeking a 6-month internship from April/May 2027.">
+<meta property="og:description" content="Multimodal deep learning, a production-grade agentic RAG platform, recommenders, optimisation, game AI, multi-agent robot swarms and autonomous robots, built and tested end to end. Seeking a 6-month internship from April/May 2027.">
 <meta property="og:url" content="https://taanakoum.github.io/">
 <meta property="og:image" content="https://taanakoum.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,11 +33,12 @@
     <a class="brand" href="#top">Mohammad Taan Al Akoum</a>
     <nav aria-label="Sections" id="menu">
       <a href="#projects">Projects</a>
-      <a href="#rag">LLM / RAG</a>
+      <a href="#rag">LLMs</a>
       <a href="#research">Research</a>
       <a href="#explore">RecSys</a>
       <a href="#pareto">Optimisation</a>
       <a href="#gameai">Game AI</a>
+      <a href="#swarm">Swarm</a>
       <a href="#walker">Robotics</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
@@ -61,7 +62,7 @@
       <p class="hero-role">AI &amp; machine learning engineer, MSc AI at CentraleSupélec</p>
       <h1><span class="h1-l">Mohammad</span> <span class="h1-l">Taan Al Akoum</span></h1>
       <p class="hero-claim">I build AI that<br><span class="rot" aria-live="polite"><span class="rot-w is-on">reads machines.</span><span class="rot-w">finds the right answer.</span><span class="rot-w">drives itself.</span><span class="rot-w">knows when it’s unsure.</span><span class="rot-w">weighs every trade-off.</span><span class="rot-w">thinks moves ahead.</span></span></p>
-      <p class="hero-lede">A mechatronics engineer turned AI researcher. I build multimodal models for predictive maintenance, production LLM systems whose answers can be checked, recommenders, optimisers and game-playing search, and robots. I ship them as tested, reproducible code that holds up outside the notebook.</p>
+      <p class="hero-lede">A mechatronics engineer turned AI researcher. I build multimodal models for predictive maintenance, production LLM systems whose answers can be checked, recommenders, optimisers, game-playing search, and robots, from one walker to swarms of 300. I ship them as tested, reproducible code that holds up outside the notebook.</p>
       <div class="cta">
         <a class="btn btn-main" href="assets/Mohammad_Taan_Al_Akoum_CV.pdf" download>Download CV</a>
         <a class="btn" href="#work">See my work</a>
@@ -142,17 +143,17 @@
         <p>Multi-objective MILP with exact, verified Pareto fronts, and tree search that plays to win within a two-second clock.</p>
         <span class="cap-proof">CompuOpti staffing, MCTS type-R</span>
       </a>
-      <a class="cap" href="#walker">
+      <a class="cap" href="#swarm">
         <svg class="cap-i" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="6"/><path d="M24 6 A18 18 0 0 1 42 24"/><path d="M24 12 A12 12 0 0 1 36 24"/></svg>
-        <h3>Robotics and autonomy</h3>
-        <p>ROS navigation, lidar SLAM and localisation, speech and vision on embedded hardware, from the frame and motors up.</p>
-        <span class="cap-proof">Autonomous smart walker</span>
+        <h3>Robotics and multi-agent systems</h3>
+        <p>ROS navigation, lidar SLAM and speech on embedded hardware, and self-organising fleets of up to 300 robots that stay robust to sensor noise.</p>
+        <span class="cap-proof">Robot swarm, autonomous smart walker</span>
       </a>
       <a class="cap" href="#numbers">
         <svg class="cap-i" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 26 L19 35 L38 14"/></svg>
         <h3>ML engineering</h3>
         <p>Tests, CI, type checks, real-browser end-to-end runs and resumable GPU-cluster jobs, so a colleague can rerun any result.</p>
-        <span class="cap-proof">1,700+ tests, 80+ A100 runs</span>
+        <span class="cap-proof">2,000+ tests, 80+ A100 runs</span>
       </a>
     </div>
   </div>
@@ -161,14 +162,14 @@
 <section class="sec" id="projects" aria-labelledby="projects-h">
   <div class="wrap">
     <h2 id="projects-h">Selected work</h2>
-    <p class="lead narrow">Eight projects, from research to team builds. Filter by area, then open any of them for the full case study: what was built, how it was measured, and what went wrong.</p>
+    <p class="lead narrow">Nine projects, from research to team builds. Filter by area, then open any of them for the full case study: what was built, how it was measured, and what went wrong.</p>
     <div class="pf-filter" role="group" aria-label="Filter projects by area">
-      <button type="button" class="chip-btn is-on" aria-pressed="true" data-f="all">All <span>8</span></button>
-      <button type="button" class="chip-btn" aria-pressed="false" data-f="dl">Deep learning <span>4</span></button>
-      <button type="button" class="chip-btn" aria-pressed="false" data-f="llm">LLMs <span>1</span></button>
+      <button type="button" class="chip-btn is-on" aria-pressed="true" data-f="all">All <span>9</span></button>
+      <button type="button" class="chip-btn" aria-pressed="false" data-f="dl">Deep learning <span>5</span></button>
+      <button type="button" class="chip-btn" aria-pressed="false" data-f="llm">LLMs <span>2</span></button>
       <button type="button" class="chip-btn" aria-pressed="false" data-f="opt">Optimisation and search <span>2</span></button>
       <button type="button" class="chip-btn" aria-pressed="false" data-f="ind">Industrial AI <span>3</span></button>
-      <button type="button" class="chip-btn" aria-pressed="false" data-f="rob">Robotics <span>1</span></button>
+      <button type="button" class="chip-btn" aria-pressed="false" data-f="rob">Robotics <span>2</span></button>
     </div>
     <div class="pj-grid" id="pj-grid">
       <a class="pj" href="#research" data-tags="dl ind">
@@ -205,6 +206,13 @@
         <p>Five bots built in parallel, measured against each other and merged into the team’s competition model.</p>
         <span class="pj-num"><b>80%</b> vs alpha-beta, 0 illegal moves</span>
         <span class="pj-tags"><i>MCTS</i><i>Python</i><i>Benchmarking</i></span>
+      </a>
+      <a class="pj pj-new" href="#swarm" data-tags="rob dl llm">
+        <span class="pj-meta">Multi-agent systems · Nov to Dec 2026</span>
+        <h3>Robot swarm: 300 robots, no one in charge</h3>
+        <p>Robots that see one cell around them clean a radioactive zone together, scaled from 5 to 300 and made robust to sensor noise.</p>
+        <span class="pj-num"><b>−14%</b> vs the best simple rule, 8,635 logged runs</span>
+        <span class="pj-tags"><i>Mesa</i><i>MARL</i><i>LLM agents</i></span>
       </a>
       <a class="pj" href="#omnifuser" data-tags="dl ind">
         <span class="pj-meta">Reproducibility study · Oct to Nov 2026</span>
@@ -766,7 +774,102 @@
   </div>
 </section>
 
-<section class="sec sec-alt" id="walker" aria-labelledby="walker-h">
+<section class="sec sec-alt" id="swarm" aria-labelledby="swarm-h">
+  <div class="wrap">
+    <p class="kicker">Multi-Agent Systems course project, CentraleSupélec, November to December 2026</p>
+    <h2 id="swarm-h">Robot swarm: 300 robots clean a radioactive zone with no one in charge</h2>
+    <div class="cols">
+      <p class="lead">Radioactive waste lies in the west of a grid and must be turned, in two steps, into a form that can be stored in the far east. Three kinds of robots share the work. Each sees only its own cell and its four neighbours, may enter only part of the map, and must hand waste over across zone borders. There is no central controller. I built the world as a Mesa simulation, then a series of robot teams on top of it, from random walkers to trained neural policies and LLM planners, and measured each against a success rule written before its runs.</p>
+      <ul class="why">
+        <li><b>Rules that cannot be broken.</b> One function changes the world and checks every action. Tests prove that a robot decides from what it knows, never from the true map, whatever drives it: rules, a network or an LLM.</li>
+        <li><b>Scale by pairing.</b> With hundreds of robots, the bottleneck is robots each holding a single waste. Pairing them is the only idea that beat the nearest-waste rule: −14% decentralised, −25% for a central planner on unseen worlds.</li>
+        <li><b>Robust to noise.</b> With misread cells and lost messages, a Bayes filter per cell turns 9 failed worlds out of 30 into none.</li>
+      </ul>
+    </div>
+
+    <h3>The mission: two transformations, three zones, no one in charge</h3>
+    <div class="dg-scroll"><svg class="diagram" viewBox="0 0 1060 352" role="img" aria-label="The mission. Zone z1, low radioactivity: green robots pick up two green wastes, transform them into one yellow and drop it on the z1/z2 border. Zone z2: yellow robots pick up two yellows, transform them into one red and drop it on the z2/z3 border. Zone z3: the red robot carries each red to the disposal cell, where it is stored. Every step, every robot perceives its own cell and four neighbours plus messages, decides from its own knowledge only, and acts through Model.do, the only code that changes the world." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><g class="nd" style="--i:0.10"><rect class="zn zg" x="10" y="10" width="344" height="186" rx="10"/><text class="ch" x="26" y="36">z1 · low radioactivity</text><text class="ts" x="26" y="55">green robots may enter z1 only</text></g><g class="nd" style="--i:0.25"><rect class="zn zy" x="358" y="10" width="344" height="186" rx="10"/><text class="ch" x="374" y="36">z2 · medium</text><text class="ts" x="374" y="55">yellow robots: z1 and z2</text></g><g class="nd" style="--i:0.40"><rect class="zn zr" x="706" y="10" width="344" height="186" rx="10"/><text class="ch" x="722" y="36">z3 · high</text><text class="ts" x="722" y="55">the red robot: everywhere</text></g><g class="nd" style="--i:0.9"><path class="rb rg" d="M46,107 L57,118 L46,129 L35,118 Z"/><circle class="wd wg" cx="82" cy="118" r="9"/><circle class="wd wg" cx="106" cy="118" r="9"/><text class="lb" x="94" y="152" text-anchor="middle">pick up 2</text></g><g class="ed" style="--i:1.3"><path class="ar" pathLength="1" d="M122,118 L206,118" marker-end="url(#ahs)"/><text class="lb" x="164" y="108" text-anchor="middle">transform</text></g><g class="nd" style="--i:1.6"><circle class="wd wy" cx="222" cy="118" r="9"/><text class="lb" x="222" y="152" text-anchor="middle">1 yellow</text></g><g class="ed" style="--i:1.9"><path class="ar" pathLength="1" d="M236,118 L346,118" marker-end="url(#ahs)"/><text class="lb" x="291" y="108" text-anchor="middle">drop at border</text></g><g class="nd" style="--i:2.4"><path class="rb ry" d="M394,107 L405,118 L394,129 L383,118 Z"/><circle class="wd wy" cx="430" cy="118" r="9"/><circle class="wd wy" cx="454" cy="118" r="9"/><text class="lb" x="442" y="152" text-anchor="middle">pick up 2</text></g><g class="ed" style="--i:2.8"><path class="ar" pathLength="1" d="M470,118 L554,118" marker-end="url(#ahs)"/><text class="lb" x="512" y="108" text-anchor="middle">transform</text></g><g class="nd" style="--i:3.1"><circle class="wd wr" cx="570" cy="118" r="9"/><text class="lb" x="570" y="152" text-anchor="middle">1 red</text></g><g class="ed" style="--i:3.4"><path class="ar" pathLength="1" d="M584,118 L694,118" marker-end="url(#ahs)"/><text class="lb" x="639" y="108" text-anchor="middle">drop at border</text></g><g class="nd" style="--i:3.9"><path class="rb rr" d="M742,107 L753,118 L742,129 L731,118 Z"/><circle class="wd wr" cx="778" cy="118" r="9"/><text class="lb" x="778" y="152" text-anchor="middle">pick up 1</text></g><g class="ed" style="--i:4.3"><path class="ar" pathLength="1" d="M794,118 L960,118" marker-end="url(#ahs)"/><text class="lb" x="877" y="108" text-anchor="middle">carry east</text></g><g class="nd" style="--i:4.7"><path class="xd" d="M972,106 L996,130 M996,106 L972,130"/><text class="lb" x="984" y="152" text-anchor="middle">stored</text></g><g class="nd" style="--i:5.0"><text class="lb" x="356" y="184" text-anchor="middle">hand-over</text><text class="lb" x="704" y="184" text-anchor="middle">hand-over</text></g><g class="nd" style="--i:5.4"><text class="ch" x="10" y="226">Every robot, every step, with no central controller</text></g><g class="nd" style="--i:5.6"><rect class="bx bx-t" x="10" y="238" width="344" height="76" rx="8"/><text class="tt" x="182" y="266" text-anchor="middle">1 · Perceive</text><text class="ts" x="182" y="285" text-anchor="middle">its own cell and 4 neighbours,</text><text class="ts" x="182" y="300" text-anchor="middle">plus what teammates report</text></g><g class="nd" style="--i:6.1"><rect class="bx bx-t" x="358" y="238" width="344" height="76" rx="8"/><text class="tt" x="530" y="266" text-anchor="middle">2 · Decide</text><text class="ts" x="530" y="285" text-anchor="middle">from its own knowledge only,</text><text class="ts" x="530" y="300" text-anchor="middle">never from the true world</text></g><g class="nd" style="--i:6.6"><rect class="bx bx-o" x="706" y="238" width="344" height="76" rx="8"/><text class="tt" x="878" y="266" text-anchor="middle">3 · Act through Model.do</text><text class="ts" x="878" y="285" text-anchor="middle">the only code that changes the world;</text><text class="ts" x="878" y="300" text-anchor="middle">illegal actions change nothing</text></g><g class="ed" style="--i:6.0"><path class="ar" pathLength="1" d="M354,276 L356,276" marker-end="url(#ahs)"/></g><g class="ed" style="--i:6.5"><path class="ar" pathLength="1" d="M702,276 L704,276" marker-end="url(#ahs)"/></g><g class="ed" style="--i:7.0"><path class="ar" pathLength="1" d="M878,314 L878,336 L182,336 L182,316" marker-end="url(#ahs)"/><text class="lb" x="530" y="330" text-anchor="middle">new percepts</text></g></svg></div>
+
+    <h3>Grow the fleet: which team still works with 300 robots?</h3>
+    <div class="sw" data-swarm>
+      <div class="sw-ctl">
+        <p class="pe-q">Robots in the fleet: <output id="sw-n">300</output></p>
+        <div class="sw-seg" role="group" aria-label="Fleet size">
+          <button type="button" class="chip-btn" aria-pressed="false" data-n="5">5</button>
+          <button type="button" class="chip-btn" aria-pressed="false" data-n="25">25</button>
+          <button type="button" class="chip-btn" aria-pressed="false" data-n="60">60</button>
+          <button type="button" class="chip-btn" aria-pressed="false" data-n="125">125</button>
+          <button type="button" class="chip-btn is-on" aria-pressed="true" data-n="300">300</button>
+        </div>
+        <div class="pe-ans">
+          <span class="pe-big" id="sw-best">48.5</span>
+          <span class="pe-sub" id="sw-bs">steps for the fastest team: pairing singles</span>
+        </div>
+        <p class="sw-note" id="sw-note" aria-live="polite">Memory-only robots now fail 1 run in 10. Talking keeps every run finishing, but costs about 911,000 message deliveries per run. Decentralised pairing is the fastest of all.</p>
+      </div>
+      <div class="sw-fig">
+        <p class="bars-h">Steps to clean the reference world (24 × 8), mean of 10 worlds; shorter is better</p>
+        <div class="sw-r" data-k="mem"><span>Memory only<small>Stage 1, no messages</small></span><div class="trk"><i class="over" style="width:100%"></i></div><em>930.9</em></div>
+        <div class="sw-r" data-k="comm"><span>Talking robots<small>Stage 2 message protocols</small></span><div class="trk"><i style="width:52%"></i></div><em>103.9</em></div>
+        <div class="sw-r" data-k="near"><span>Nearest waste<small>one-line rule, no messages</small></span><div class="trk"><i style="width:31.2%"></i></div><em>62.3</em></div>
+        <div class="sw-r" data-k="mn"><span>Pairing singles<small>decentralised, short messages</small></span><div class="trk"><i class="best" style="width:24.3%"></i></div><em>48.5</em></div>
+        <div class="sw-r" data-k="plan"><span>Central planner<small>pair-aware, robot reports only</small></span><div class="trk"><i style="width:25.4%"></i></div><em>50.8</em></div>
+        <div class="sw-axis" aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150</span><span>200+</span></div>
+      </div>
+    </div>
+    <p class="note">Every number is a measured mean over the same 10 worlds, from the experiment registry. Bars past 200 steps are cut and drawn in amber.</p>
+
+    <dl class="results">
+      <div><dt>Robots in the largest fleet</dt><dd><span data-count="300">300</span></dd></div>
+      <div><dt>Runs in the results registry, each with its commit</dt><dd><span data-count="8635">8,635</span></dd></div>
+      <div><dt>Automated tests, with an independent action auditor</dt><dd><span data-count="312">312</span></dd></div>
+      <div><dt>Decisions written down before the runs</dt><dd><span data-count="91">91</span></dd></div>
+    </dl>
+
+    <div class="shots shots-fit">
+      <figure class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div><a href="assets/swarm-300.png" target="_blank" rel="noopener" aria-label="Open the image full size"><img src="assets/swarm-300.png" alt="Four snapshots of 300 communicating robots on the 48 by 16 world: at step 0 the zones are crowded with green, yellow and red robots; by step 37 most green waste is gone and robots queue at the hand-over borders; at step 148 all 12 red wastes are stored." width="1200" height="549" loading="lazy"></a><figcaption>300 talking robots on the larger 48 × 16 world: robots line up at the hand-over borders, and all 12 reds are stored at step 148.</figcaption></figure>
+      <figure class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div><a href="assets/swarm-dashboard.png" target="_blank" rel="noopener" aria-label="Open the screenshot full size"><img src="assets/swarm-dashboard.png" alt="Screenshot of the Solara dashboard under perception noise: the grid with robots and wastes, live counts of misperceptions and messages, a belief map that shows how confident the robots are about each cell with wrong beliefs marked, and the waste curves." width="1000" height="743" loading="lazy"></a><figcaption>The Solara dashboard under noise: the robots’ belief map marks every cell they are wrong about, and the counters show misperceptions, lost messages and calibration error live.</figcaption></figure>
+    </div>
+
+    <div class="two sw-two">
+      <div>
+        <h3>Noise: believe less, finish more</h3>
+        <figure class="fold-fig"><svg class="chart noise" viewBox="0 0 560 290" role="img" aria-label="Steps to clean against perception noise, 5 robots, 30 worlds. Stage 2 robots that trust every percept: 105.3, 185.9, 334.9 and 931.0 steps at noise 0, 0.1, 0.25 and 0.5, finishing 30, 29, 27 and 21 of 30 worlds. Robots with a Bayes filter per cell: 114.8, 132.8, 138.6 and 179.0 steps, finishing every world." xmlns="http://www.w3.org/2000/svg"><line class="g-grid" x1="64" y1="183.0" x2="536" y2="183.0"/><text class="g-tick" x="56" y="187.0" text-anchor="end">250</text><line class="g-grid" x1="64" y1="130.0" x2="536" y2="130.0"/><text class="g-tick" x="56" y="134.0" text-anchor="end">500</text><line class="g-grid" x1="64" y1="77.0" x2="536" y2="77.0"/><text class="g-tick" x="56" y="81.0" text-anchor="end">750</text><line class="g-grid" x1="64" y1="24.0" x2="536" y2="24.0"/><text class="g-tick" x="56" y="28.0" text-anchor="end">1,000</text><line class="g-zero" x1="64" y1="236" x2="536" y2="236"/><text class="g-tick" x="56" y="240" text-anchor="end">0</text><text class="g-tick" x="64.0" y="256" text-anchor="middle">0</text><text class="g-tick" x="158.4" y="256" text-anchor="middle">0.1</text><text class="g-tick" x="300.0" y="256" text-anchor="middle">0.25</text><text class="g-tick" x="536.0" y="256" text-anchor="middle">0.5</text><text class="g-tick" x="536" y="280" text-anchor="end">perception noise, p̄_perc</text><text class="g-tick" x="64" y="12">steps to clean (5 robots, 30 worlds)</text><path class="g-l2 nz-line" style="--k:0" pathLength="1" d="M64.0,213.7 L158.4,196.6 L300.0,165.0 L536.0,38.6"/><circle class="g-d2 nz-dot" style="--k:0" cx="64.0" cy="213.7" r="4.5"/><circle class="g-d2 nz-dot" style="--k:0" cx="158.4" cy="196.6" r="4.5"/><circle class="g-d2 nz-dot" style="--k:0" cx="300.0" cy="165.0" r="4.5"/><circle class="g-d2 nz-dot" style="--k:0" cx="536.0" cy="38.6" r="4.5"/><path class="g-l1 nz-line" style="--k:1" pathLength="1" d="M64.0,211.7 L158.4,207.8 L300.0,206.6 L536.0,198.1"/><circle class="g-d1 nz-dot" style="--k:1" cx="64.0" cy="211.7" r="4.5"/><circle class="g-d1 nz-dot" style="--k:1" cx="158.4" cy="207.8" r="4.5"/><circle class="g-d1 nz-dot" style="--k:1" cx="300.0" cy="206.6" r="4.5"/><circle class="g-d1 nz-dot" style="--k:1" cx="536.0" cy="198.1" r="4.5"/><text class="g-lab2" x="76" y="42.6">trust every percept: 931 steps, 21/30 finished</text><text class="g-lab1" x="532.0" y="184.1" text-anchor="end">Bayes belief per cell: 179, 30/30</text></svg>
+          <figcaption><span class="lg lg-te"></span>robots that trust every percept <span class="lg lg-tr"></span>robots with a Bayes belief per cell. With misread cells, trusting robots broadcast their errors and fail 9 of 30 worlds; the filter finishes all of them, 33% faster on average at medium to high noise.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <h3>Why a Bayes filter, and what it costs</h3>
+        <ul class="why">
+          <li><b>The exact model, not a fashionable one.</b> Robots know their own position, and a cell holds one of four things, so this is grid mapping with known poses, and a filter per cell solves it exactly. Kalman filters (continuous states), SLAM (unknown positions) and particle filters (approximations) answer other questions.</li>
+          <li><b>Beliefs are not free.</b> Without noise they cost 9% in speed. Clamping beliefs, as OctoMap does, cut that to 3%.</li>
+          <li><b>It matters most at scale.</b> With 60 robots at high noise, the talking robots finish 1 world in 30. With clamped beliefs, they finish all 30, in 162.7 steps instead of 1,937.</li>
+          <li><b>Richer is not better.</b> Learned error rates and belief functions with Dempster’s rule did not beat the plain filter, and I report that.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="three">
+      <div class="find">
+        <h4>Learned policies relearned the rule</h4>
+        <p>MAPPO and TarMAC networks trained on fleets of at most 50 robots ran unchanged with 300 and finished every run. Paired by world, none beat the nearest-waste rule: they had learned that rule, plus one small addition.</p>
+      </div>
+      <div class="find">
+        <h4>LLMs wrote worse rules</h4>
+        <p>A real LLM wrote the team’s decision tables in 15 cached calls. Every planner was 6–21% slower than my communicating robots, and LLM robots 38–74% slower: the tables missed the rule that matters, drop a lonely single so a partner can pair it.</p>
+      </div>
+      <div class="find">
+        <h4>Ideas that converged</h4>
+        <p>Optimal allocation with the Hungarian method (−0.8% and +1.0%), look-ahead search reused from my type-R game agent (+2.1%) and swarm foraging with pheromones (+0.7%) all ended at the nearest-waste rule. Only pairing singles moved the needle.</p>
+      </div>
+    </div>
+
+    <blockquote>Memory makes the task possible, smart exploration makes it fast, communication makes it predictable, pairing robots that hold a single waste makes it scale, and a belief per cell makes it robust to noise.</blockquote>
+    <p class="note">Claims need many worlds: one world can swing a run by 30%, so claims on the reference world use 30 seeds and are re-checked on 10 held-out worlds. The 300-robot gain of pairing was not confirmed there, and the write-up says so. Stack: Python 3.14, Mesa 3.5, Solara, pandas, matplotlib, PyTorch (MAPPO, TarMAC), Groq gpt-oss-20b with every answer cached so results replay without a key, pytest, a parallel batch runner that matches sequential runs exactly. Code: <a href="https://github.com/taanakoum/Multi-Agent-Systems-Project" target="_blank" rel="noopener">github.com/taanakoum/Multi-Agent-Systems-Project</a></p>
+  </div>
+</section>
+
+<section class="sec" id="walker" aria-labelledby="walker-h">
   <div class="wrap">
     <p class="kicker">Final-year capstone, Rafik Hariri University, 2024 to 2025, designed and built end to end</p>
     <h2 id="walker-h">An autonomous walker you steer with your voice</h2>
@@ -827,7 +930,7 @@
 </section>
 
 
-<section class="sec" id="experience" aria-labelledby="exp-h">
+<section class="sec sec-alt" id="experience" aria-labelledby="exp-h">
   <div class="wrap">
     <h2 id="exp-h">Experience and education</h2>
     <p class="lead narrow">Engineering first, then AI. Internships in a cement plant’s control room and a BMW and Renault service centre taught me what real-world data looks like before I started modelling it.</p>
@@ -835,61 +938,62 @@
       <li><time>2021–2025</time><div><h4>BEng Mechatronics Engineering, Rafik Hariri University, Lebanon</h4><p>Graduated with distinction, GPA 85.65/100 (French equivalent: mention Très Bien); Dean’s and President’s honour lists. Also built: SI engine simulation in MATLAB, smart parking in TIA Portal, HVAC design to ASHRAE.</p></div></li>
       <li><time>May–Jun 2025</time><div><h4>Automotive Diagnostics Intern, Bassoul &amp; Hneine (BMW, Renault), Beirut</h4><p>Read fault codes alongside live ECU sensor data, correlating codes with measured behaviour instead of swapping parts on a code alone.</p></div></li>
       <li><time>Aug–Oct 2025</time><div><h4>Reliability &amp; Controls Engineering Intern, Ciment de Sibline, Lebanon</h4><p>Programmed and validated PLC ladder logic (TIA Portal) for the cooling sequence and gear-rim lubrication of a ball mill whose downtime halts the line. Trended SCADA signals against alarm thresholds to find early warnings of lubrication, cooling and drive faults.</p></div></li>
-      <li><time>2026–2027</time><div><h4>MSc Artificial Intelligence, CentraleSupélec, Université Paris-Saclay</h4><p>Machine learning, deep learning, computer vision, NLP and LLMs, reinforcement learning, MLOps, decision modelling, foundations of AI. Autumn 2026 team projects: a serendipity recommender, an exact multi-objective staffing optimiser and a game-playing MCTS agent. Spring 2027: advanced deep learning, predictive maintenance, AI planning, multi-agent systems.</p></div></li>
+      <li><time>2026–2027</time><div><h4>MSc Artificial Intelligence, CentraleSupélec, Université Paris-Saclay</h4><p>Machine learning, deep learning, computer vision, NLP and LLMs, reinforcement learning, MLOps, decision modelling, foundations of AI. Autumn 2026 projects: a serendipity recommender, an exact multi-objective staffing optimiser, a game-playing MCTS agent and a self-organising robot swarm. Spring 2027: advanced deep learning, predictive maintenance, AI planning.</p></div></li>
       <li class="now"><time>Oct 2026–now</time><div><h4>Research, multimodal foundation models for predictive maintenance, LGI</h4><p>Building one model that fuses sensors, images and text, adapts from a few labels and says how sure it is; within it, RUL-Fuse forecasts the remaining life of milling tools.</p></div></li>
     </ol>
   </div>
 </section>
 
-<section class="sec sec-alt" id="skills" aria-labelledby="skills-h">
+<section class="sec" id="skills" aria-labelledby="skills-h">
   <div class="wrap">
     <h2 id="skills-h">The toolbox, in use</h2>
-    <p class="lead narrow">Where each concept has actually been applied, across eight projects.</p>
+    <p class="lead narrow">Where each concept has actually been applied, across nine projects.</p>
     <div class="tbl-wrap">
     <table class="matrix">
-      <thead><tr><th>Concept</th><th>Pred. maint.</th><th>OmniFuser</th><th>RUL-Fuse</th><th>Agentic RAG</th><th>Explore Mode</th><th>CompuOpti</th><th>type-R</th><th>Walker</th></tr></thead>
+      <thead><tr><th>Concept</th><th>Pred. maint.</th><th>OmniFuser</th><th>RUL-Fuse</th><th>Agentic RAG</th><th>Explore Mode</th><th>CompuOpti</th><th>type&#8209;R</th><th>Swarm</th><th>Walker</th></tr></thead>
       <tbody>
-        <tr class="grp"><th colspan="9">Deep learning</th></tr>
-        <tr><td>Transformers and attention</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td><td class="y">●</td></tr>
-        <tr><td>CNNs</td><td></td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td></tr>
-        <tr><td>Graph attention (GAT)</td><td></td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td></tr>
-        <tr><td>Recommender systems (NeuMF, BPR-MF)</td><td></td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td></tr>
-        <tr><td>Transfer learning on frozen features</td><td class="y">●</td><td class="y">●</td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td></tr>
-        <tr><td>Self-supervised and contrastive learning</td><td class="p">○</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-        <tr><td>LoRA, PEFT fine-tuning</td><td class="p">○</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-        <tr><td>Uncertainty and prediction intervals</td><td class="y">●</td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td></tr>
-        <tr class="grp"><th colspan="9">AI engineering</th></tr>
-        <tr><td>Agent orchestration (LangGraph)</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td></tr>
-        <tr><td>Retrieval, reranking, structured output</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td></tr>
-        <tr><td>Evaluation and leakage-free benchmarking</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
-        <tr><td>Paired tests, bootstrap intervals</td><td class="y">●</td><td class="y">●</td><td></td><td></td><td class="y">●</td><td></td><td class="y">●</td><td></td></tr>
-        <tr><td>CI, testing, experiment tracking</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td></td></tr>
-        <tr><td>GPU cluster, parallel training</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td></td><td class="y">●</td><td></td><td></td><td></td></tr>
-        <tr class="grp"><th colspan="9">Decision making and search</th></tr>
-        <tr><td>Mathematical optimisation (MILP, Gurobi, HiGHS)</td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td></tr>
-        <tr><td>Multi-objective trade-offs (Pareto fronts)</td><td></td><td></td><td></td><td></td><td class="y">●</td><td class="y">●</td><td></td><td></td></tr>
-        <tr><td>Tree search and game AI (MCTS, alpha-beta)</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td><td></td></tr>
-        <tr class="grp"><th colspan="9">Software and data</th></tr>
-        <tr><td>APIs and databases (FastAPI, PostgreSQL)</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td></tr>
-        <tr><td>Background jobs (Celery, Redis)</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td></tr>
-        <tr><td>Security, multi-user isolation</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td></tr>
-        <tr><td>Interactive demos (Streamlit)</td><td></td><td></td><td></td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td></tr>
-        <tr class="grp"><th colspan="9">Sensing and robotics</th></tr>
-        <tr><td>Sensor fusion, signal processing</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td><td></td><td class="y">●</td></tr>
-        <tr><td>Speech and computer vision</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td></tr>
-        <tr><td>Real-time robotics (ROS)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td></tr>
+        <tr class="grp"><th colspan="10">Deep learning</th></tr>
+        <tr><td>Transformers and attention</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td><td></td><td class="y">●</td></tr>
+        <tr><td>CNNs</td><td></td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Graph attention (GAT)</td><td></td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Recommender systems (NeuMF, BPR-MF)</td><td></td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Transfer learning on frozen features</td><td class="y">●</td><td class="y">●</td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Self-supervised and contrastive learning</td><td class="p">○</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>LoRA, PEFT fine-tuning</td><td class="p">○</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Uncertainty, calibration and beliefs</td><td class="y">●</td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td><td class="y">●</td><td></td></tr>
+        <tr class="grp"><th colspan="10">AI engineering</th></tr>
+        <tr><td>Agent orchestration (LangGraph)</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Retrieval, reranking, structured output</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Evaluation and leakage-free benchmarking</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
+        <tr><td>Paired tests, bootstrap intervals</td><td class="y">●</td><td class="y">●</td><td></td><td></td><td class="y">●</td><td></td><td class="y">●</td><td class="y">●</td><td></td></tr>
+        <tr><td>CI, testing, experiment tracking</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td></td></tr>
+        <tr><td>GPU cluster, parallel training</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td></tr>
+        <tr class="grp"><th colspan="10">Decision making and search</th></tr>
+        <tr><td>Mathematical optimisation (MILP, Gurobi, HiGHS)</td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td></tr>
+        <tr><td>Multi-objective trade-offs (Pareto fronts)</td><td></td><td></td><td></td><td></td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td></tr>
+        <tr><td>Tree search and game AI (MCTS, alpha-beta)</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td><td class="y">●</td><td></td></tr>
+        <tr><td>Multi-agent systems and MARL (Mesa, MAPPO)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td><td></td></tr>
+        <tr class="grp"><th colspan="10">Software and data</th></tr>
+        <tr><td>APIs and databases (FastAPI, PostgreSQL)</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Background jobs (Celery, Redis)</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Security, multi-user isolation</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Interactive demos (Streamlit, Solara)</td><td></td><td></td><td></td><td class="y">●</td><td class="y">●</td><td></td><td></td><td class="y">●</td><td></td></tr>
+        <tr class="grp"><th colspan="10">Sensing and robotics</th></tr>
+        <tr><td>Sensor fusion, signal processing</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td></tr>
+        <tr><td>Speech and computer vision</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td></tr>
+        <tr><td>Real-time robotics (ROS)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td></tr>
       </tbody>
     </table>
     </div>
     <p class="legend"><span class="mk">●</span> built and used <span class="mk">○</span> in progress</p>
 
     <dl class="skills">
-      <div><dt>Machine learning and AI</dt><dd>Python, PyTorch, scikit-learn, NumPy, Pandas, OpenCV; multimodal fusion, time series, anomaly detection, foundation models (DINOv2, MOMENT, PatchTST), recommender systems (NeuMF, BPR-MF), transfer learning, uncertainty quantification, explainable AI</dd></div>
+      <div><dt>Machine learning and AI</dt><dd>Python, PyTorch, scikit-learn, NumPy, Pandas, OpenCV; multimodal fusion, time series, anomaly detection, foundation models (DINOv2, MOMENT, PatchTST), recommender systems (NeuMF, BPR-MF), multi-agent reinforcement learning (MAPPO, TarMAC), transfer learning, uncertainty quantification, Bayesian filtering, explainable AI</dd></div>
       <div><dt>Optimisation and search</dt><dd>MILP modelling, Gurobi, HiGHS, multi-objective optimisation (ε-constraint, Pareto analysis); Monte Carlo Tree Search, alpha-beta, expectiminimax; paired benchmarking and validation on unseen data</dd></div>
       <div><dt>LLMs and RAG</dt><dd>LangGraph, LangChain, Docling, Qdrant (dense + BM25 hybrid), cross-encoder rerankers, FastEmbed (ONNX), Hugging Face, Sentence Transformers, structured output with Pydantic</dd></div>
       <div><dt>Backend and data</dt><dd>FastAPI, Pydantic, SQLAlchemy (async), Alembic, PostgreSQL, Redis, Celery, Streamlit, OpenTelemetry, server-sent events</dd></div>
       <div><dt>MLOps and HPC</dt><dd>SLURM, NVIDIA A100, Lightning AI, Linux, Git, GitHub Actions, pytest, Playwright, Ruff, Pyright, uv, experiment tracking</dd></div>
-      <div><dt>Robotics and industrial</dt><dd>ROS, lidar SLAM, AMCL, sensor fusion, C++, Arduino, Raspberry Pi, MATLAB; PLC (TIA Portal), SCADA, condition monitoring</dd></div>
+      <div><dt>Robotics and industrial</dt><dd>ROS, lidar SLAM, AMCL, sensor fusion, multi-robot simulation (Mesa, Solara), C++, Arduino, Raspberry Pi, MATLAB; PLC (TIA Portal), SCADA, condition monitoring</dd></div>
       <div><dt>Languages</dt><dd>English C2 (IELTS); Arabic native; French A2, working towards B2</dd></div>
     </dl>
   </div>

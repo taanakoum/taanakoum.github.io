@@ -24,9 +24,9 @@
   .contact { margin: 0; color: var(--ink); }
   .contact a { color: var(--ink); text-decoration: none; white-space: nowrap; }
   .avail { margin: 1px 0 0; }
-  h2 { font-size: 10.6pt; font-weight: 900; color: var(--accent); text-transform: uppercase; letter-spacing: .03em; margin: 7px 0 3px; padding-bottom: 1.5px; border-bottom: 1.4px solid var(--rule); }
+  h2 { font-size: 10.6pt; font-weight: 900; color: var(--accent); text-transform: uppercase; letter-spacing: .03em; margin: 5px 0 3px; padding-bottom: 1.5px; border-bottom: 1.4px solid var(--rule); }
   p { margin: 0; }
-  .entry { margin-top: 3.5px; }
+  .entry { margin-top: 3px; }
   .head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
   .head b { font-weight: 700; }
   .date { font-weight: 700; white-space: nowrap; }
@@ -61,7 +61,7 @@
   <p class="avail"><b>Availability:</b> 6-month end-of-studies internship (stage de fin d’études) from April/May 2027; mobile within France and the EU</p>
 
   <h2>Profile</h2>
-  <p>AI/ML engineer with a mechatronics background, completing an MSc in Artificial Intelligence at CentraleSupélec. I build trustworthy AI end to end, from multimodal predictive maintenance and production LLM systems to recommenders, exact optimisation and game-playing search, as tested, reproducible code. Seeking an internship in industrial AI, LLM/RAG engineering or autonomous systems.</p>
+  <p>AI/ML engineer with a mechatronics background, completing an MSc in Artificial Intelligence at CentraleSupélec. I build trustworthy AI end to end, from multimodal predictive maintenance and production LLM systems to recommenders, optimisation, game AI and robot swarms, as tested, reproducible code. Seeking an internship in industrial AI, LLM/RAG engineering or autonomous systems.</p>
 
   <h2>Education</h2>
   <div class="entry">
@@ -91,7 +91,13 @@
     <div class="head"><span><b>Agentic RAG Platform</b> - multi-user document Q&amp;A with verified citations, built solo</span><span class="date">Autumn 2026</span></div>
     <ul>
       <li>FastAPI + LangGraph agent over SSE; Qdrant hybrid search (dense + BM25, RRF, cross-encoder rerank) with per-owner filtering; every citation verified server-side; transactional outbox to Celery/Redis, sandboxed parsing, Argon2id, 2FA.</li>
-      <li>1,193 automated tests on real PostgreSQL, Redis and Qdrant (93% line coverage); evaluated on real public documents (hit@1 0.64, against 0.94 on synthetic data); a real-browser test on an 80-page standard caught two bugs the unit tests missed.</li>
+      <li>1,193 tests on real databases (93% coverage); hit@1 0.64 on real documents vs 0.94 synthetic; a browser test caught 2 bugs.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="head"><span><b>Robot swarm: a self-organising multi-agent system</b> - Multi-Agent Systems course, CentraleSupélec</span><span class="date">Nov - Dec 2026</span></div>
+    <ul>
+      <li>Mesa simulation, 5–300 robots with local sight: decentralised pairing beats the nearest-waste rule by 14% at 60+ robots; Bayes beliefs per cell turn 9/30 failed worlds into none under noise; benchmarked MAPPO and LLM planners; 8,635 logged runs.</li>
     </ul>
   </div>
   <div class="entry">
@@ -136,9 +142,9 @@
   <h2>Skills</h2>
   <div class="skills">
     <p><b>Machine Learning &amp; AI:</b> Python, PyTorch, scikit-learn, NumPy, Pandas, OpenCV; multimodal fusion, time series, anomaly detection, RUL prediction, foundation models (DINOv2, MOMENT, PatchTST), recommender systems, uncertainty, explainable AI.</p>
-    <p><b>Optimisation &amp; Search:</b> MILP, ε-constraint and Pareto fronts, Gurobi, HiGHS; Monte Carlo Tree Search, alpha-beta.</p>
+    <p><b>Optimisation &amp; Agents:</b> MILP, ε-constraint, Pareto fronts, Gurobi, HiGHS; MCTS, alpha-beta; multi-agent RL (MAPPO), Mesa.</p>
     <p><b>LLMs &amp; RAG:</b> LangGraph, LangChain, Docling, Qdrant, cross-encoder rerankers, Hugging Face, Sentence Transformers, Pydantic.</p>
-    <p><b>Backend &amp; MLOps:</b> FastAPI, PostgreSQL, SQLAlchemy, Redis, Celery, Streamlit, OpenTelemetry; SLURM, NVIDIA A100, Linux, Git, GitHub Actions, pytest, Playwright, Ruff, Pyright.</p>
+    <p><b>Backend &amp; MLOps:</b> FastAPI, PostgreSQL, Redis, Celery, OpenTelemetry; SLURM on A100s, GitHub Actions, pytest, Playwright.</p>
     <p><b>Robotics &amp; Industrial:</b> ROS, lidar SLAM, C++, Arduino, Raspberry Pi, MATLAB; PLC (TIA Portal), SCADA, condition monitoring.</p>
     <p><b>Languages:</b> English - C2 (IELTS); Arabic - native; French - A2, working towards B2 by the start of the internship.</p>
   </div>
