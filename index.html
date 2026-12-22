@@ -776,10 +776,10 @@
 
 <section class="sec sec-alt" id="swarm" aria-labelledby="swarm-h">
   <div class="wrap">
-    <p class="kicker">Multi-Agent Systems course project, CentraleSupélec, November to December 2026</p>
+    <p class="kicker">Multi-Agent Systems course project, taken further into a research study, CentraleSupélec, November to December 2026</p>
     <h2 id="swarm-h">Robot swarm: 300 robots clean a radioactive zone with no one in charge</h2>
     <div class="cols">
-      <p class="lead">Radioactive waste lies in the west of a grid and must be turned, in two steps, into a form that can be stored in the far east. Three kinds of robots share the work. Each sees only its own cell and its four neighbours, may enter only part of the map, and must hand waste over across zone borders. There is no central controller. I built the world as a Mesa simulation, then a series of robot teams on top of it, from random walkers to trained neural policies and LLM planners, and measured each against a success rule written before its runs.</p>
+      <p class="lead">Radioactive waste lies in the west of a grid and must be turned, in two steps, into a form that can be stored in the far east. Three kinds of robots share the work. Each sees only its own cell and its four neighbours, may enter only part of the map, and must hand waste over across zone borders. There is no central controller. I built the world as a Mesa simulation, then more than 20 robot teams on top of it, covering the main families of multi-agent AI: hand-written protocols, multi-agent reinforcement learning, LLM agents, optimal planning, tree search, swarm intelligence and Bayesian perception. Six of them re-implement published papers, and each was measured against a success rule written before its runs.</p>
       <ul class="why">
         <li><b>Rules that cannot be broken.</b> One function changes the world and checks every action. Tests prove that a robot decides from what it knows, never from the true map, whatever drives it: rules, a network or an LLM.</li>
         <li><b>Scale by pairing.</b> With hundreds of robots, the bottleneck is robots each holding a single waste. Pairing them is the only idea that beat the nearest-waste rule: −14% decentralised, −25% for a central planner on unseen worlds.</li>
@@ -820,11 +820,47 @@
     <p class="note">Every number is a measured mean over the same 10 worlds, from the experiment registry. Bars past 200 steps are cut and drawn in amber.</p>
 
     <dl class="results">
-      <div><dt>Robots in the largest fleet</dt><dd><span data-count="300">300</span></dd></div>
+      <div><dt>Published methods re-implemented, from MAPPO to LLM planners</dt><dd><span data-count="6">6</span></dd></div>
+      <div><dt>Experiments, each with a success rule written before its runs</dt><dd><span data-count="22">22</span></dd></div>
       <div><dt>Runs in the results registry, each with its commit</dt><dd><span data-count="8635">8,635</span></dd></div>
       <div><dt>Automated tests, with an independent action auditor</dt><dd><span data-count="312">312</span></dd></div>
-      <div><dt>Decisions written down before the runs</dt><dd><span data-count="91">91</span></dd></div>
     </dl>
+
+    <h3>Multi-agent reinforcement learning, written from scratch in PyTorch</h3>
+    <p class="sub-lead">I implemented MAPPO (Yu et al., NeurIPS 2022) and TarMAC (Das et al., ICML 2019) myself, on top of my own option layer, without an RL library, then trained them and put them against the hand-written teams on worlds they had never seen.</p>
+    <div class="dg-scroll"><svg class="diagram" viewBox="0 0 1060 352" role="img" aria-label="MAPPO and TarMAC architecture. Each robot builds an observation from its own knowledge only. TarMAC turns it into a key and a value message; a learned query attends over teammates' messages. One shared actor network for all robots, an MLP with two layers of 64 units, scores the options and masks the impossible ones. The chosen option runs for several steps in the Mesa world, where Model.do checks every action. During training only, a centralised critic sees the observation and the true global state, and PPO on a semi-Markov decision process updates the actor from the team reward." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><g class="nd" style="--i:0.1"><rect class="bx bx-c" x="10" y="226" width="1040" height="116" rx="10"/><text class="ch" x="26" y="250">Training only</text><text class="ts" x="26" y="268">centralised: the critic</text><text class="ts" x="26" y="284">may see the true world</text></g><g class="nd" style="--i:0.2"><text class="ch" x="10" y="22">At run time, on every robot: decentralised, from its own knowledge</text></g><g class="nd" style="--i:0.4"><rect class="bx bx" x="10" y="118" width="220" height="78" rx="8"/><text class="tt" x="120" y="146" text-anchor="middle">Robot’s observation</text><text class="ts" x="120" y="166" text-anchor="middle">known wastes, distances, load,</text><text class="ts" x="120" y="182" text-anchor="middle">role (one-hot), never the true map</text></g><g class="nd" style="--i:0.9"><rect class="bx bx-t" x="300" y="36" width="230" height="78" rx="8"/><text class="tt" x="415" y="64" text-anchor="middle">TarMAC messages</text><text class="ts" x="415" y="84" text-anchor="middle">send a key + value; a learned query</text><text class="ts" x="415" y="100" text-anchor="middle">attends over teammates’ messages</text></g><g class="nd" style="--i:1.3"><rect class="bx bx-t" x="300" y="136" width="230" height="78" rx="8"/><text class="tt" x="415" y="164" text-anchor="middle">Shared actor</text><text class="ts" x="415" y="184" text-anchor="middle">one network for all 300 robots,</text><text class="ts" x="415" y="200" text-anchor="middle">MLP 64–64, impossible options masked</text></g><g class="nd" style="--i:1.8"><rect class="bx bx" x="600" y="136" width="210" height="78" rx="8"/><text class="tt" x="705" y="164" text-anchor="middle">Option, several steps</text><text class="ts" x="705" y="184" text-anchor="middle">go to waste 0–3, explore,</text><text class="ts" x="705" y="200" text-anchor="middle">or drop a lonely single</text></g><g class="nd" style="--i:2.3"><rect class="bx bx-o" x="880" y="136" width="170" height="78" rx="8"/><text class="tt" x="965" y="164" text-anchor="middle">Mesa world</text><text class="ts" x="965" y="184" text-anchor="middle">Model.do checks</text><text class="ts" x="965" y="200" text-anchor="middle">every action</text></g><g class="nd" style="--i:2.8"><rect class="bx bx-t" x="300" y="250" width="230" height="78" rx="8"/><text class="tt" x="415" y="278" text-anchor="middle">Centralised critic</text><text class="ts" x="415" y="298" text-anchor="middle">observation + true global state</text><text class="ts" x="415" y="314" text-anchor="middle">→ value of the situation</text></g><g class="nd" style="--i:3.3"><rect class="bx bx-o" x="600" y="250" width="250" height="78" rx="8"/><text class="tt" x="725" y="278" text-anchor="middle">PPO on a semi-MDP</text><text class="ts" x="725" y="298" text-anchor="middle">clipped ratio, entropy bonus, GAE</text><text class="ts" x="725" y="314" text-anchor="middle">discounted by the steps elapsed</text></g><g class="ed" style="--i:0.7"><path class="ar" pathLength="1" d="M230,150 L262,150 L262,75 L296,75" marker-end="url(#ahr)"/></g><g class="ed" style="--i:0.8"><path class="ar" pathLength="1" d="M230,175 L296,175" marker-end="url(#ahr)"/></g><g class="ed" style="--i:1.2"><path class="ar" pathLength="1" d="M415,114 L415,132" marker-end="url(#ahr)"/><text class="lb" x="424" y="127" text-anchor="start">attention</text></g><g class="ed" style="--i:1.7"><path class="ar" pathLength="1" d="M530,175 L596,175" marker-end="url(#ahr)"/></g><g class="ed" style="--i:2.2"><path class="ar" pathLength="1" d="M810,175 L876,175" marker-end="url(#ahr)"/></g><g class="ed" style="--i:2.6"><path class="ar" pathLength="1" d="M206,196 L206,300 L296,300" marker-end="url(#ahr)"/></g><g class="ed" style="--i:3.1"><path class="ar" pathLength="1" d="M530,289 L596,289" marker-end="url(#ahr)"/><text class="lb" x="563" y="281" text-anchor="middle">value</text></g><g class="ed" style="--i:3.6"><path class="ar" pathLength="1" d="M965,214 L965,289 L854,289" marker-end="url(#ahr)"/><text class="lb" x="958" y="240" text-anchor="end">team reward</text></g><g class="ed" style="--i:4.0"><path class="ar" pathLength="1" d="M725,250 L725,232 L500,232 L500,218" marker-end="url(#ahr)"/><text class="lb" x="735" y="244" text-anchor="start">policy update</text></g></svg></div>
+    <div class="two rl-two">
+      <ul class="why">
+        <li><b>Centralised training, decentralised execution.</b> During training a critic sees the true global state; at run time each robot acts only on what it knows, so one trained network drives any fleet size.</li>
+        <li><b>PPO on a semi-Markov decision process.</b> A decision is an option that lasts several steps, so rewards are summed and advantages (GAE, λ = 0.95, γ = 0.99) are discounted by the steps that really elapsed. Clipped ratio, entropy bonus, gradient clipping.</li>
+        <li><b>One shared actor, masked actions.</b> Parameter sharing across all robots with a role one-hot; options that are impossible in a situation are masked out of the softmax.</li>
+        <li><b>Learned communication.</b> TarMAC gives each robot a key and a value to broadcast; receivers weigh teammates’ messages with a learned query, scaled dot-product attention trained end to end.</li>
+        <li><b>A curriculum, three seeds, unseen worlds.</b> 4,000 episodes per network on fleets growing from 5 to 50 robots, a dense team reward for every transformation and stored waste, 3 training seeds each, evaluated only on worlds never used in training, then fine-tuned on mixed world sizes.</li>
+      </ul>
+      <figure class="fold-fig">
+        <div class="sw-fig rlb">
+          <p class="bars-h">Steps to clean; shorter is better</p>
+          <p class="bars-h rlb-h2 rlb-h1">50 robots on the reference world (10 worlds)</p><div class="sw-r"><span>Talking robots<small>Stage 2 protocols</small></span><div class="trk"><i style="width:50.6%"></i></div><em>101.2</em></div><div class="sw-r"><span>Nearest waste<small>best hand-written rule</small></span><div class="trk"><i style="width:28.8%"></i></div><em>57.6</em></div><div class="sw-r is-best"><span>MAPPO<small>learned, no messages</small></span><div class="trk"><i class="best" style="width:28.5%"></i></div><em>57.0</em></div><div class="sw-r"><span>TarMAC<small>learned messages</small></span><div class="trk"><i style="width:29.4%"></i></div><em>58.8</em></div><p class="bars-h rlb-h2">50 robots on a world 4× larger, never seen in training</p><div class="sw-r"><span>Talking robots<small>Stage 2 protocols</small></span><div class="trk"><i style="width:96.6%"></i></div><em>193.2</em></div><div class="sw-r"><span>Nearest waste<small>best hand-written rule</small></span><div class="trk"><i style="width:70.7%"></i></div><em>141.4</em></div><div class="sw-r"><span>MAPPO<small>learned, no messages</small></span><div class="trk"><i style="width:71.1%"></i></div><em>142.2</em></div><div class="sw-r is-best"><span>TarMAC<small>learned messages</small></span><div class="trk"><i class="best" style="width:70.3%"></i></div><em>140.6</em></div><div class="sw-axis" aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span></div>
+        </div>
+        <figcaption>Trained on at most 50 robots, every network ran unchanged at six times that fleet and on a world four times larger, and finished every run. With 300 robots, TarMAC was twice as fast as my talking robots (53.9 against 103.9 steps, 10 of 10 worlds). Then I opened the black box: four of six networks choose exactly as the nearest-waste rule at 97–100% of their decisions, and MAPPO discovered one new rule of its own, wait once at the hand-over column, 5.5 steps faster on the unseen world.</figcaption>
+      </figure>
+    </div>
+
+    <h3>Beyond learning: five more families of multi-agent AI, on the same world</h3>
+    <div class="fams">
+      <div class="fam"><p class="fam-k">LLM agents</p><h4>Three papers, a real LLM, 15 calls</h4>
+        <ul><li>CoELA robots (ICLR 2024) and the CMAS, DMAS, HMAS-1 and HMAS-2 planners (ICRA 2024), centralised against decentralised</li><li>LLM-Foraging (2026), each robot’s LLM steering a swarm</li><li>JSON answers checked against a schema, one re-plan with the errors listed, fallback to the rules</li><li>LLMs write decision tables: 15 real calls instead of about 3,800, every answer cached so runs replay without a key</li></ul></div>
+      <div class="fam"><p class="fam-k">Planning and search</p><h4>Exact plans, then look-ahead</h4>
+        <ul><li>Optimal task allocation with the Hungarian method, from robot reports only</li><li>A pair-aware central planner, minimum-cost matching of single wastes into pairs: −25% on unseen larger worlds</li><li>Monte Carlo Tree Search over options (UCT, progressive bias and widening), reused from my type-R game agent</li></ul></div>
+      <div class="fam"><p class="fam-k">Decentralised coordination</p><h4>Protocols that scale to 300</h4>
+        <ul><li>Message protocols: drop announcements, map sharing, alerts for a lonely single, claims</li><li>Closest-wins auctions for wastes</li><li>Local pairing with a 3-step deferral rule, the first decentralised team to beat the nearest-waste rule: −14% from 60 robots up</li></ul></div>
+      <div class="fam"><p class="fam-k">Swarm intelligence</p><h4>Pheromones, evolved</h4>
+        <ul><li>The central-place foraging algorithm, CPFA (Swarm Intelligence, 2015): site fidelity, virtual pheromones, informed search</li><li>Its five parameters evolved by a genetic algorithm on training worlds only</li><li>Tested on uniform, clustered and power-law waste layouts</li></ul></div>
+      <div class="fam"><p class="fam-k">Probabilistic reasoning</p><h4>Beliefs under noise</h4>
+        <ul><li>A discrete Bayes filter per cell from the sensor’s confusion matrix, with belief decay and discounted reports from teammates</li><li>Pick or look again, by expected utility, with entropy as the value of information</li><li>Dempster–Shafer evidence and learned error rates compared; calibration tracked live</li></ul></div>
+      <div class="fam"><p class="fam-k">Research method</p><h4>Claims that hold up</h4>
+        <ul><li>91 decisions written down before the runs; parameters tuned on training seeds only</li><li>Paired worlds, 95% intervals, 30 seeds per claim and 10 held-out worlds to re-check</li><li>A parallel batch runner that matches sequential runs exactly, and 312 tests</li></ul></div>
+    </div>
 
     <div class="shots shots-fit">
       <figure class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div><a href="assets/swarm-300.png" target="_blank" rel="noopener" aria-label="Open the image full size"><img src="assets/swarm-300.png" alt="Four snapshots of 300 communicating robots on the 48 by 16 world: at step 0 the zones are crowded with green, yellow and red robots; by step 37 most green waste is gone and robots queue at the hand-over borders; at step 148 all 12 red wastes are stored." width="1200" height="549" loading="lazy"></a><figcaption>300 talking robots on the larger 48 × 16 world: robots line up at the hand-over borders, and all 12 reds are stored at step 148.</figcaption></figure>
@@ -851,16 +887,16 @@
 
     <div class="three">
       <div class="find">
-        <h4>Learned policies relearned the rule</h4>
-        <p>MAPPO and TarMAC networks trained on fleets of at most 50 robots ran unchanged with 300 and finished every run. Paired by world, none beat the nearest-waste rule: they had learned that rule, plus one small addition.</p>
+        <h4>Pairing: the idea that scaled</h4>
+        <p>Timing every phase showed the real bottleneck: robots each holding a single waste. Pairing them made my decentralised team the first to beat the nearest-waste rule, by 14% from 60 robots up, and a central pair-aware planner by 25% on unseen larger worlds.</p>
       </div>
       <div class="find">
         <h4>LLMs wrote worse rules</h4>
-        <p>A real LLM wrote the team’s decision tables in 15 cached calls. Every planner was 6–21% slower than my communicating robots, and LLM robots 38–74% slower: the tables missed the rule that matters, drop a lonely single so a partner can pair it.</p>
+        <p>On a free-tier budget, a real LLM wrote the team’s decision tables in 15 cached calls. Every planner was 6–21% slower than my communicating robots, and LLM robots 38–74% slower: the tables missed the rule that matters, drop a lonely single so a partner can pair it.</p>
       </div>
       <div class="find">
         <h4>Ideas that converged</h4>
-        <p>Optimal allocation with the Hungarian method (−0.8% and +1.0%), look-ahead search reused from my type-R game agent (+2.1%) and swarm foraging with pheromones (+0.7%) all ended at the nearest-waste rule. Only pairing singles moved the needle.</p>
+        <p>Reinforcement learning, optimal allocation with the Hungarian method (−0.8% and +1.0%), look-ahead search (+2.1%) and swarm foraging with pheromones (+0.7%): four independent methods converged on the same nearest-waste rule, strong evidence that it is close to the best a single robot can do.</p>
       </div>
     </div>
 
@@ -956,23 +992,25 @@
         <tr><td>Transformers and attention</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td><td></td><td class="y">●</td></tr>
         <tr><td>CNNs</td><td></td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
         <tr><td>Graph attention (GAT)</td><td></td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Reinforcement learning (PPO, MAPPO, TarMAC)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td><td></td></tr>
         <tr><td>Recommender systems (NeuMF, BPR-MF)</td><td></td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td></tr>
         <tr><td>Transfer learning on frozen features</td><td class="y">●</td><td class="y">●</td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td></tr>
         <tr><td>Self-supervised and contrastive learning</td><td class="p">○</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
         <tr><td>LoRA, PEFT fine-tuning</td><td class="p">○</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
         <tr><td>Uncertainty, calibration and beliefs</td><td class="y">●</td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td><td class="y">●</td><td></td></tr>
         <tr class="grp"><th colspan="10">AI engineering</th></tr>
-        <tr><td>Agent orchestration (LangGraph)</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>LLM agents and planners (LangGraph, CoELA)</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td class="y">●</td><td></td></tr>
         <tr><td>Retrieval, reranking, structured output</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td></tr>
         <tr><td>Evaluation and leakage-free benchmarking</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td></tr>
         <tr><td>Paired tests, bootstrap intervals</td><td class="y">●</td><td class="y">●</td><td></td><td></td><td class="y">●</td><td></td><td class="y">●</td><td class="y">●</td><td></td></tr>
         <tr><td>CI, testing, experiment tracking</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td></td></tr>
         <tr><td>GPU cluster, parallel training</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td></tr>
         <tr class="grp"><th colspan="10">Decision making and search</th></tr>
-        <tr><td>Mathematical optimisation (MILP, Gurobi, HiGHS)</td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td></tr>
+        <tr><td>Optimisation and task allocation (MILP, Hungarian)</td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td><td></td><td class="y">●</td><td></td></tr>
         <tr><td>Multi-objective trade-offs (Pareto fronts)</td><td></td><td></td><td></td><td></td><td class="y">●</td><td class="y">●</td><td></td><td></td><td></td></tr>
         <tr><td>Tree search and game AI (MCTS, alpha-beta)</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td><td class="y">●</td><td></td></tr>
-        <tr><td>Multi-agent systems and MARL (Mesa, MAPPO)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td><td></td></tr>
+        <tr><td>Multi-agent coordination and swarms (Mesa, CPFA)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td><td></td></tr>
+        <tr><td>Bayesian filtering and evidence theory</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="y">●</td><td></td></tr>
         <tr class="grp"><th colspan="10">Software and data</th></tr>
         <tr><td>APIs and databases (FastAPI, PostgreSQL)</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td></tr>
         <tr><td>Background jobs (Celery, Redis)</td><td></td><td></td><td></td><td class="y">●</td><td></td><td></td><td></td><td></td><td></td></tr>
@@ -988,12 +1026,13 @@
     <p class="legend"><span class="mk">●</span> built and used <span class="mk">○</span> in progress</p>
 
     <dl class="skills">
-      <div><dt>Machine learning and AI</dt><dd>Python, PyTorch, scikit-learn, NumPy, Pandas, OpenCV; multimodal fusion, time series, anomaly detection, foundation models (DINOv2, MOMENT, PatchTST), recommender systems (NeuMF, BPR-MF), multi-agent reinforcement learning (MAPPO, TarMAC), transfer learning, uncertainty quantification, Bayesian filtering, explainable AI</dd></div>
-      <div><dt>Optimisation and search</dt><dd>MILP modelling, Gurobi, HiGHS, multi-objective optimisation (ε-constraint, Pareto analysis); Monte Carlo Tree Search, alpha-beta, expectiminimax; paired benchmarking and validation on unseen data</dd></div>
-      <div><dt>LLMs and RAG</dt><dd>LangGraph, LangChain, Docling, Qdrant (dense + BM25 hybrid), cross-encoder rerankers, FastEmbed (ONNX), Hugging Face, Sentence Transformers, structured output with Pydantic</dd></div>
+      <div><dt>Machine learning and AI</dt><dd>Python, PyTorch, scikit-learn, NumPy, Pandas, OpenCV; multimodal fusion, time series, anomaly detection, foundation models (DINOv2, MOMENT, PatchTST), recommender systems (NeuMF, BPR-MF), transfer learning, uncertainty quantification, explainable AI</dd></div>
+      <div><dt>Optimisation and search</dt><dd>MILP modelling, Gurobi, HiGHS, multi-objective optimisation (ε-constraint, Pareto analysis), task allocation (Hungarian method); Monte Carlo Tree Search, alpha-beta, expectiminimax; paired benchmarking and validation on unseen data</dd></div>
+      <div><dt>Reinforcement learning and multi-agent systems</dt><dd>Multi-agent RL in PyTorch (MAPPO, TarMAC): PPO, GAE, centralised training with decentralised execution, parameter sharing, action masking, attention-based learned communication, curriculum learning; agent-based simulation (Mesa, Solara); decentralised coordination (message protocols, auctions, task allocation); swarm intelligence (CPFA, genetic algorithms); Bayesian filtering, Dempster–Shafer evidence</dd></div>
+      <div><dt>LLMs and RAG</dt><dd>LangGraph, LangChain, Docling, Qdrant (dense + BM25 hybrid), cross-encoder rerankers, FastEmbed (ONNX), Hugging Face, Sentence Transformers, structured output with Pydantic; LLM agents and multi-agent LLM planners (CoELA, centralised vs decentralised), schema-checked answers with rule fallbacks</dd></div>
       <div><dt>Backend and data</dt><dd>FastAPI, Pydantic, SQLAlchemy (async), Alembic, PostgreSQL, Redis, Celery, Streamlit, OpenTelemetry, server-sent events</dd></div>
       <div><dt>MLOps and HPC</dt><dd>SLURM, NVIDIA A100, Lightning AI, Linux, Git, GitHub Actions, pytest, Playwright, Ruff, Pyright, uv, experiment tracking</dd></div>
-      <div><dt>Robotics and industrial</dt><dd>ROS, lidar SLAM, AMCL, sensor fusion, multi-robot simulation (Mesa, Solara), C++, Arduino, Raspberry Pi, MATLAB; PLC (TIA Portal), SCADA, condition monitoring</dd></div>
+      <div><dt>Robotics and industrial</dt><dd>ROS, lidar SLAM, AMCL, sensor fusion, multi-robot coordination, C++, Arduino, Raspberry Pi, MATLAB; PLC (TIA Portal), SCADA, condition monitoring</dd></div>
       <div><dt>Languages</dt><dd>English C2 (IELTS); Arabic native; French A2, working towards B2</dd></div>
     </dl>
   </div>

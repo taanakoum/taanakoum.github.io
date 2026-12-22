@@ -98,7 +98,7 @@
 
   /* ---------- reveal on scroll ---------- */
   if (hasIO && !reduce) {
-    var groups = '.spec, .cap-grid, .pj-grid, .soft, .stages, .three, .timeline, .skills';
+    var groups = '.spec, .cap-grid, .pj-grid, .soft, .stages, .three, .fams, .timeline, .skills';
     var targets = [];
     Array.prototype.forEach.call(d.querySelectorAll('.sec .wrap > *, .sheet .wrap > *, .contact-in > *'), function (el) {
       if (el.matches(groups)) {
